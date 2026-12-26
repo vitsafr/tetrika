@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Script Helper",
+  "version": "1.0.0",
+  "description": "Плавающий помощник со сценариями и речевыми скриптами.",
+  "permissions": ["storage"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["script-helper.html", "icon.svg"],
+      "matches": ["http://*/*", "https://*/*"]
+    }
+  ]
+}
