@@ -433,7 +433,7 @@ function renderScript() {
     if (V.edit) {
       h += `<article class="card"><div class="form">
         <input data-in="stepTitle" data-sid="${st.id}" data-id="${s.id}" value="${esc(s.title)}" placeholder="Заголовок шага">
-        <textarea class="auto" data-in="stepText" data-sid="${st.id}" data-id="${s.id}" placeholder="Что говорим. Переменные: {имя}, {класс}, {предмет}, {методист}, {цель}">${esc(s.text)}</textarea>
+        <textarea class="auto" data-in="stepText" data-sid="${st.id}" data-id="${s.id}" placeholder="Что говорим. Переменные: {имя}, {класс}, {предмет}, {педагог}, {должность}, {цель}">${esc(s.text)}</textarea>
         <textarea class="auto" data-in="stepTip" data-sid="${st.id}" data-id="${s.id}" placeholder="Подсказка (необязательно)" style="min-height:40px">${esc(s.tip)}</textarea>
         <div class="btns" style="margin:0"><button class="btn sm gh" data-act="step-up" data-id="${s.id}" ${k === 0 ? 'disabled style="opacity:.4"' : ''}>${ic('up')}</button><button class="btn sm gh" data-act="step-down" data-id="${s.id}" ${k === st.steps.length - 1 ? 'disabled style="opacity:.4"' : ''}>${ic('down')}</button><button class="btn sm dg" data-act="step-del" data-id="${s.id}">${ic('trash')} Удалить</button></div></div></article>`;
     } else {
@@ -638,6 +638,7 @@ function restoreHistory(id) {
   const rec = S.history.find(x => x.id === id);
   if (!rec) return;
   const base = makeSession();
+  S.teacher = Object.assign({ name: '', position: '' }, rec.teacher || S.teacher || {});
   S.session = Object.assign(base, {
     profile: Object.assign(base.profile, rec.profile || {}),
     notes: rec.notes || '',
@@ -794,7 +795,6 @@ function closePip() {
   render();
 }
 function togglePip() { pipActive() ? closePip() : openPip(); }
-document.getElementById('heroPip').addEventListener('click', openPip);
 document.getElementById('returnBtn').addEventListener('click', closePip);
 window.addEventListener('pagehide', () => { flush(); if (pipActive()) try { pipWin.close(); } catch (e) {} });
 window.addEventListener('beforeunload', flush);
