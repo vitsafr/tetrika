@@ -3,148 +3,663 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Script Helper — помощник по речёвке</title>
-<link rel="icon" href="./icon.svg" type="image/svg+xml">
-<style>
-:root{color-scheme:dark;--bg:#0b0d12;--panel:#131720;--panel2:#191f2b;--line:#262d3a;--text:#edf1f8;--muted:#8d98aa;--accent:#8b9cff;--accent2:#a9b5ff;--green:#73d8b0;--danger:#ff8b9c;--radius:16px}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#1a2032 0,transparent 42%),var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:#202635;color:var(--text);border-radius:10px;padding:9px 13px;transition:.15s}button:hover{border-color:#6575b8;background:#283147}button.primary{background:var(--accent);border-color:var(--accent);color:#101321;font-weight:650}button.ghost{background:transparent}button.danger{color:var(--danger)}input,textarea,select{width:100%;background:#0e121a;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:10px 12px;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--accent)}textarea{resize:vertical;min-height:100px}label{display:block;color:var(--muted);font-size:12px;margin:0 0 6px}.wrap{max-width:1180px;margin:auto;padding:26px 22px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:12px}.brand img{width:38px;height:38px;object-fit:contain}.brand h1{font-size:20px;margin:0;letter-spacing:-.4px}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap}.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:18px}.panel{background:rgba(19,23,32,.92);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}.side{padding:18px;align-self:start;position:sticky;top:16px}.section-title{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:0 0 12px}.profile{display:grid;gap:12px}.divider{height:1px;background:var(--line);margin:18px 0}.script-head{padding:20px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center}.script-head h2{margin:0;font-size:17px}.script-head small{color:var(--muted)}.script-tools{display:flex;gap:8px;align-items:center}.content{padding:18px}.search{margin-bottom:14px}.steps{display:grid;gap:12px}.step{border:1px solid var(--line);background:#111620;border-radius:14px;padding:16px;display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px}.step-num{width:28px;height:28px;border-radius:9px;background:#283149;color:var(--accent2);display:grid;place-items:center;font-weight:700}.step-body{min-width:0}.step-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:9px}.step-meta input{max-width:250px;padding:7px 9px;font-weight:650}.tag{font-size:11px;color:#b8c2ff;background:#262c45;padding:3px 8px;border-radius:99px}.step-text{white-space:pre-wrap;font-size:15px;line-height:1.75;cursor:pointer}.step-text:focus{outline:1px solid var(--accent);border-radius:8px;padding:6px}.step-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.step-actions button{font-size:12px;padding:6px 9px}.step-image{max-width:220px;max-height:160px;object-fit:contain;display:block;margin-top:12px;border:1px solid var(--line);border-radius:10px;cursor:zoom-in}.empty{text-align:center;padding:42px 18px;color:var(--muted)}.footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;color:var(--muted);font-size:12px}.modal{position:fixed;inset:0;background:#05070bcc;display:none;align-items:center;justify-content:center;padding:22px;z-index:100}.modal.open{display:flex}.modal-box{width:min(720px,100%);max-height:90vh;overflow:auto;background:#151a24;border:1px solid #343d50;border-radius:18px;padding:20px;box-shadow:0 25px 80px #0009}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.modal-head h3{margin:0}.form-grid{display:grid;gap:12px}.image-modal img{max-width:100%;max-height:75vh;object-fit:contain;resize:both}.image-modal .modal-box{width:min(900px,95vw);resize:both;overflow:auto}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#293248;border:1px solid #45516a;padding:10px 16px;border-radius:12px;z-index:200;display:none}.toast.show{display:block}.mini{position:fixed;right:18px;bottom:18px;z-index:90;width:54px;height:54px;border-radius:17px;box-shadow:0 8px 30px #0008;background:var(--accent);color:#111523;font-size:22px;display:grid;place-items:center;touch-action:none;user-select:none;cursor:grab;will-change:transform}.mini:active{cursor:grabbing}.mini-mode .wrap{max-width:760px;padding:14px}.mini-mode .side{display:none}.mini-mode .layout{grid-template-columns:1fr}.mini-mode .top{margin-bottom:12px}.mini-mode .top .actions button:not(#miniBtn){display:none}.mini-mode .script-head{padding:14px}.mini-mode .content{padding:12px}
-@media(max-width:760px){.layout{grid-template-columns:1fr}.side{position:static}.top{align-items:flex-start;flex-direction:column}.script-head{align-items:flex-start;flex-direction:column}.step{padding:12px}.wrap{padding:16px 12px 50px}}
-.embedded-mode .wrap{max-width:none;padding:12px}.embedded-mode .layout{grid-template-columns:1fr}.embedded-mode .side{display:none}.embedded-mode .top{margin:0 0 12px}.embedded-mode .top .actions{display:none}.embedded-mode .script-head{padding:14px}.embedded-mode .content{padding:12px}.embedded-mode #floatingBtn{display:none}.embedded-mode #pipBtn{display:none}
+<title>Script Helper — помощник методиста</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237d5cff'/%3E%3Cstop offset='1' stop-color='%235636e0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M32 12l5 15 15 5-15 5-5 15-5-15-15-5 15-5z' fill='white'/%3E%3C/svg%3E">
+<style id="sh-style">
+/* ---------- страница ---------- */
+html,body{margin:0;min-height:100%}
+body{font:14px/1.5 Inter,-apple-system,"Segoe UI",Roboto,system-ui,sans-serif;color:#1b1633;
+  background:radial-gradient(900px 500px at 8% -10%,#e6defe 0,transparent 60%),radial-gradient(700px 500px at 100% 100%,#dfe8ff 0,transparent 55%),#f6f4fc;min-height:100vh}
+*{box-sizing:border-box}
+.page{max-width:1080px;margin:0 auto;padding:24px 20px;display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:36px;align-items:start}
+.hero{padding-top:28px}
+.hero .badge{display:inline-flex;gap:8px;align-items:center;background:#fff;border:1px solid #ebe7f6;border-radius:999px;padding:5px 12px 5px 6px;font-size:12px;font-weight:600;color:#5636e0;box-shadow:0 4px 14px -6px rgba(44,24,120,.2)}
+.hero .badge i{width:22px;height:22px;border-radius:8px;background:linear-gradient(135deg,#7d5cff,#5636e0);color:#fff;display:grid;place-items:center;font-style:normal;font-size:12px}
+.hero h1{font-size:44px;line-height:1.05;letter-spacing:-.03em;margin:18px 0 14px;font-weight:800}
+.hero h1 span{background:linear-gradient(120deg,#6c47ff,#b05cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:16px;color:#5c5778;max-width:520px;margin:0 0 22px}
+.cta{display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;color:#fff;font:700 15px/1 Inter,-apple-system,"Segoe UI",system-ui,sans-serif;padding:15px 22px;border-radius:16px;background:linear-gradient(135deg,#7d5cff,#5636e0);box-shadow:0 14px 30px -10px rgba(108,71,255,.8);transition:.15s}
+.cta:hover{transform:translateY(-1px);box-shadow:0 18px 34px -10px rgba(108,71,255,.9)}
+.cta svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.hero ul{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:10px;max-width:520px}
+.hero li{display:flex;gap:12px;background:rgba(255,255,255,.75);border:1px solid #ebe7f6;border-radius:14px;padding:12px 14px;color:#4a4566}
+.hero li b{color:#1b1633}
+.hero li em{font-style:normal;width:26px;height:26px;flex:none;border-radius:9px;background:#efeaff;color:#6c47ff;display:grid;place-items:center;font-weight:800;font-size:13px}
+.support{margin-top:18px;font-size:12px;color:#6f6a88;max-width:520px}
+#slot{width:440px;max-width:100%;height:min(780px,calc(100vh - 48px));min-height:520px;position:sticky;top:24px}
+.away{height:100%;border:2px dashed #cfc5f7;border-radius:22px;display:grid;place-items:center;text-align:center;padding:24px;color:#5c5778;background:rgba(255,255,255,.5)}
+.away[hidden]{display:none}
+.away .big{font-size:38px;margin-bottom:6px}
+.away h3{margin:0 0 6px;color:#1b1633}
+.away button{margin-top:14px;border:1px solid #d9d0f8;background:#fff;color:#5636e0;font:700 13px Inter,-apple-system,"Segoe UI",system-ui,sans-serif;padding:10px 16px;border-radius:12px;cursor:pointer}
+@media(max-width:900px){.page{grid-template-columns:1fr;padding:14px}.hero{padding-top:6px}.hero h1{font-size:32px}#slot{position:static;width:100%;height:calc(100vh - 28px);min-height:520px}}
+
+/* ---------- приложение ---------- */
+.sh{--ac:#6c47ff;--ac2:#5636e0;--acs:#efeaff;--bg:#fff;--sf:#f7f5fd;--sf2:#f1eefb;--bd:#ebe7f6;--tx:#1b1633;--mu:#6f6a88;--ok:#18a864;--oks:#e6f7ee;--wr:#d98a00;--wrs:#fff4dc;--er:#e0364f;--ers:#fde8ec;
+  --sh:0 18px 50px -12px rgba(44,24,120,.28),0 2px 8px rgba(44,24,120,.08);
+  position:relative;display:flex;flex-direction:column;height:100%;width:100%;background:var(--bg);color:var(--tx);
+  font:13px/1.45 Inter,-apple-system,"Segoe UI",Roboto,system-ui,sans-serif;border:1px solid var(--bd);border-radius:20px;box-shadow:var(--sh);overflow:hidden}
+.sh *{box-sizing:border-box}
+.sh.in-pip{border:0;border-radius:0;box-shadow:none}
+.sh button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+.sh input,.sh textarea,.sh select{font:inherit;color:inherit;width:100%;background:#fff;border:1px solid var(--bd);border-radius:10px;padding:8px 10px;outline:none;transition:.15s}
+.sh input:focus,.sh textarea:focus{border-color:var(--ac);box-shadow:0 0 0 3px rgba(108,71,255,.12)}
+.sh textarea{resize:none;min-height:60px;line-height:1.5}
+.sh svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sh [hidden]{display:none!important}
+
+.hd{display:flex;align-items:center;gap:8px;padding:10px 10px 10px 14px;border-bottom:1px solid var(--bd);background:#fff}
+.logo{width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,#7d5cff,#5636e0);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:800;flex:none}
+.who{flex:1;min-width:0;line-height:1.25}
+.who b{display:block;font-size:13px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who span{display:block;font-size:11px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.timer{display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:var(--sf2);font-weight:700;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap;transition:.2s}
+.timer.paused{opacity:.7}
+.timer.w30{background:var(--wrs);color:#8a5a00}
+.timer.w45{background:var(--ers);color:var(--er);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 4px rgba(224,54,79,.14)}}
+.ib{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;color:var(--mu);transition:.15s;flex:none}
+.ib:hover{background:var(--sf2);color:var(--tx)}
+.ib.on{background:var(--acs);color:var(--ac)}
+.ib.sm{width:26px;height:26px;border-radius:8px}
+.ib.dg:hover{background:var(--ers);color:var(--er)}
+
+.sub{position:relative;padding:8px 14px 9px;border-bottom:1px solid var(--bd);background:var(--sf)}
+.sub-row{display:flex;align-items:center;gap:8px}
+.stage-btn{display:flex;align-items:center;gap:7px;font-weight:700;font-size:12.5px;padding:3px 8px 3px 4px;border-radius:10px;max-width:100%;min-width:0}
+.stage-btn:hover{background:var(--sf2)}
+.stage-btn .n{width:20px;height:20px;border-radius:7px;background:var(--ac);color:#fff;display:grid;place-items:center;font-size:11px;flex:none}
+.stage-btn .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pace{margin-left:auto;font-size:11px;color:var(--mu);white-space:nowrap}
+.pace.late{color:var(--wr);font-weight:700}
+.prog{display:flex;gap:3px;margin-top:7px}
+.prog i{flex:1;height:5px;border-radius:5px;background:#e2dcf6;cursor:pointer;transition:.25s}
+.prog i.d{background:#a893ff}
+.prog i.c{background:var(--ac)}
+.menu{position:absolute;left:10px;right:10px;top:100%;margin-top:4px;z-index:20;background:#fff;border:1px solid var(--bd);border-radius:14px;box-shadow:var(--sh);padding:5px;max-height:60vh;overflow:auto}
+.menu button{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:8px;border-radius:10px}
+.menu button:hover{background:var(--sf)}
+.menu button.on{background:var(--acs)}
+.menu .n{width:22px;height:22px;border-radius:7px;background:var(--sf2);color:var(--ac2);display:grid;place-items:center;font-weight:700;font-size:11px;flex:none}
+.menu button.on .n{background:var(--ac);color:#fff}
+.menu .tt{flex:1;min-width:0;font-weight:600}
+.menu small{color:var(--mu);white-space:nowrap}
+
+.body{flex:1;overflow:auto;padding:12px 14px 16px;background:#fff;scroll-behavior:smooth}
+.body::-webkit-scrollbar{width:8px}.body::-webkit-scrollbar-thumb{background:#ddd7f2;border-radius:8px;border:2px solid #fff}
+.stage-head{margin:2px 0 10px}
+.stage-head h2{margin:0;font-size:17px;line-height:1.25;font-weight:750;letter-spacing:-.01em}
+.stage-head .meta{color:var(--mu);font-size:11.5px;margin-top:1px}
+.card{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:12px 12px 11px;margin-bottom:10px;box-shadow:0 1px 0 rgba(44,24,120,.03),0 8px 22px -14px rgba(44,24,120,.25);transition:.2s}
+.card.done{background:var(--sf);box-shadow:none}
+.card.done .say{opacity:.6}
+.c-top{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+.c-top h3{flex:1;margin:0;font-size:14px;line-height:1.25;font-weight:700;min-width:0}
+.card.done .c-top h3{text-decoration:line-through;text-decoration-color:#b8aee6}
+.chk{width:22px;height:22px;border-radius:8px;border:2px solid #cfc7ee;display:grid;place-items:center;color:transparent;flex:none;transition:.15s}
+.chk svg{width:14px;height:14px;stroke-width:3}
+.chk:hover{border-color:var(--ac)}
+.chk.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.say{white-space:pre-wrap;font-size:14px;line-height:1.65;color:#2a2447}
+.say .v{color:var(--ac2);background:var(--acs);border-radius:5px;padding:0 4px;font-weight:650}
+.say mark,.tip mark,.ph{background:var(--wrs);color:#8a5a00;border-radius:5px;padding:0 4px;font-weight:600}
+.say mark:before,.tip mark:before{content:"{"}.say mark:after,.tip mark:after{content:"}"}
+.tip{display:flex;gap:8px;margin-top:9px;background:var(--sf);border-radius:11px;padding:8px 10px;color:#4a4566;font-size:12.5px}
+.tip:before{content:"💡";flex:none}
+.card .row{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 11px;border-radius:11px;background:var(--sf2);font-weight:600;font-size:12px;transition:.15s;white-space:nowrap}
+.btn:hover{background:#e8e3f9}
+.btn.pr{background:var(--ac);color:#fff;box-shadow:0 6px 16px -6px rgba(108,71,255,.7)}
+.btn.pr:hover{background:var(--ac2)}
+.btn.gh{background:transparent;border:1px solid var(--bd)}
+.btn.dg{background:var(--ers);color:var(--er)}
+.btn.sm{padding:5px 9px;font-size:11.5px;border-radius:9px}
+.btn.grow{flex:1}
+.stage-nav{display:flex;gap:8px;margin-top:14px}
+.add{width:100%;border:1.5px dashed #cfc5f7;border-radius:14px;padding:10px;color:var(--ac2);font-weight:650;display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:10px}
+.add:hover{background:var(--acs)}
+.form{display:grid;gap:7px}
+.form label{font-size:11px;color:var(--mu);margin:0 0 -3px;display:block}
+.two{display:grid;grid-template-columns:1fr 84px;gap:8px}
+.edit-banner{background:var(--acs);color:var(--ac2);border-radius:12px;padding:7px 10px;font-size:12px;font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 10px}
+.chip{padding:4px 10px;border-radius:999px;background:var(--sf2);font-size:11.5px;font-weight:600;color:#4a4566;border:1px solid transparent}
+.chip:hover{background:#e8e3f9}
+.chip.on{background:var(--ac);color:#fff}
+.obj{border:1px solid var(--bd);border-radius:14px;margin-bottom:8px;background:#fff;overflow:hidden}
+.obj summary{list-style:none;cursor:pointer;padding:10px 12px;display:flex;gap:9px;align-items:center;font-weight:650;font-size:13px}
+.obj summary::-webkit-details-marker{display:none}
+.obj summary:after{content:"";width:7px;height:7px;border-right:2px solid var(--mu);border-bottom:2px solid var(--mu);transform:rotate(45deg);margin-left:auto;margin-right:3px;flex:none;transition:.2s}
+.obj[open] summary:after{transform:rotate(-135deg)}
+.obj[open]{border-color:#cfc5f7;box-shadow:0 8px 22px -14px rgba(44,24,120,.3)}
+.obj .cat{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--ac2);background:var(--acs);border-radius:6px;padding:2px 6px;flex:none}
+.obj .q{flex:1;min-width:0}
+.obj .ans{padding:0 12px 12px}
+.progress{height:8px;background:#e2dcf6;border-radius:8px;overflow:hidden;margin:6px 0 12px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#a893ff,var(--ac));border-radius:8px;transition:.3s}
+.chk-row{display:flex;align-items:flex-start;gap:10px;padding:9px 10px;border-radius:12px;cursor:pointer;width:100%;text-align:left}
+.chk-row:hover{background:var(--sf)}
+.chk-row.done span.tx{color:var(--mu);text-decoration:line-through}
+.chk-row .chk{margin-top:1px}
+.erow{display:flex;gap:6px;margin-bottom:6px;align-items:center}
+.group{background:var(--sf);border-radius:16px;padding:12px;margin-bottom:12px}
+.group h4{margin:0 0 8px;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--mu)}
+.empty{text-align:center;color:var(--mu);padding:30px 14px}
+
+.nav{display:flex;border-top:1px solid var(--bd);background:#fff;padding:4px 6px 6px}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:12px;color:var(--mu);font-size:11px;font-weight:600}
+.nav button:hover{background:var(--sf)}
+.nav button.on{color:var(--ac);background:var(--acs)}
+.nav svg{width:18px;height:18px}
+
+.sheet{position:absolute;inset:0;z-index:30;background:rgba(27,22,51,.4);display:flex;align-items:flex-end;animation:fade .15s}
+@keyframes fade{from{opacity:0}}
+.sheet .panel{background:#fff;width:100%;max-height:88%;overflow:auto;border-radius:20px 20px 0 0;padding:14px 14px 18px;animation:up .2s ease}
+@keyframes up{from{transform:translateY(30px);opacity:.4}}
+.sheet h3{margin:0;font-size:15px}
+.sheet .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.set{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--bd)}
+.set:last-child{border:0}
+.set .l{flex:1}.set .l small{display:block;color:var(--mu);font-size:11px}
+.set input[type=number]{width:70px;text-align:center}
+.switch{width:40px;height:23px;border-radius:99px;background:#d6cff0;position:relative;transition:.2s;flex:none}
+.switch:after{content:"";position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.switch.on{background:var(--ac)}.switch.on:after{left:20px}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.toast{position:absolute;left:50%;bottom:70px;transform:translate(-50%,10px);background:#1b1633;color:#fff;padding:8px 14px;border-radius:12px;font-size:12px;font-weight:600;opacity:0;pointer-events:none;transition:.2s;z-index:50;max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header class="top">
-<div class="brand"><img src="./icon.svg" alt="Script Helper" onerror="this.style.display='none'"><div><h1>Script Helper</h1><p>Твой интерактивный помощник по сценарию</p></div></div>
-<div class="actions"><button id="importBtn">Импорт JSON</button><button id="exportBtn">Экспорт JSON</button><button id="pipBtn">▣ Поверх окон</button><button id="miniBtn">↗ Мини-режим</button><button class="primary" id="addBtn">＋ Новый блок</button></div>
-</header>
-<div class="layout">
-<aside class="panel side">
-<h3 class="section-title">Профиль пользователя</h3>
-<div class="profile">
-<div><label for="userName">Как к тебе обращаться</label><input id="userName" placeholder="Например, Виталий"></div>
-<div><label for="userRole">Роль / специализация</label><input id="userRole" placeholder="Методист вводного урока"></div>
-<div><label for="scriptName">Название сценария</label><input id="scriptName" placeholder="Название скрипта"></div>
-<button class="primary" id="saveProfile">Сохранить профиль</button>
+<div class="page">
+  <section class="hero">
+    <span class="badge"><i>✦</i> Script Helper · одним файлом</span>
+    <h1>Помощник методиста <span>поверх любого окна</span></h1>
+    <p class="lead">Сценарий вводного урока, база возражений, чек-лист и таймер — в компактном окне «картинка в картинке». Оно остаётся поверх Ktalk, Zoom и любой другой вкладки.</p>
+    <button class="cta" id="heroPip"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><rect x="12" y="12" width="7" height="5" rx="1" fill="currentColor" stroke="none"/></svg>Открыть поверх всех окон</button>
+    <ul>
+      <li><em>1</em><span><b>Заполните данные урока</b> во вкладке «Заметки» — имя, класс, предмет подставятся в текст речёвки.</span></li>
+      <li><em>2</em><span><b>Запустите таймер</b> и идите по этапам. Подсветка на 30-й и 45-й минуте, подсказка о выходе за тайминг этапа.</span></li>
+      <li><em>3</em><span><b>Карандаш в шапке</b> включает редактирование: меняйте текст, добавляйте этапы, возражения, пункты чек-листа.</span></li>
+    </ul>
+    <p class="support">Режим PiP работает в Chrome / Edge 116+. В других браузерах помощник откроется в компактном всплывающем окне. Всё хранится локально в браузере (localStorage) — сценарий можно экспортировать в JSON из настроек ⚙.</p>
+  </section>
+  <div id="slot">
+    <div class="away" id="away" hidden>
+      <div><div class="big">🪟</div><h3>Помощник открыт в отдельном окне</h3><div>Оно держится поверх других программ.</div><button id="returnBtn">Вернуть сюда</button></div>
+    </div>
+  </div>
 </div>
-<div class="divider"></div>
-<h3 class="section-title">Работа со сценарием</h3>
-<div class="profile">
-<button id="addText">＋ Текстовый блок</button>
-<button id="addImage">＋ Блок с изображением</button>
-<button id="resetBtn" class="danger ghost">Сбросить демо-сценарий</button>
-<p style="color:var(--muted);font-size:12px;margin:0">Изменения сохраняются в браузере автоматически. JSON можно переносить на другой компьютер.</p>
+
+<div class="sh" id="app">
+  <header class="hd">
+    <div class="logo">✦</div>
+    <div class="who"><b id="whoName"></b><span id="whoSub"></span></div>
+    <button class="timer" id="timer" data-act="timer" title="Старт / пауза"><svg id="tIcon" viewBox="0 0 24 24"></svg><span id="tTxt">00:00</span></button>
+    <button class="ib" id="btnEdit" data-act="edit" title="Режим редактирования"></button>
+    <button class="ib" data-act="settings" title="Настройки"></button>
+    <button class="ib" id="btnPip" data-act="pip" title="Окно поверх всех"></button>
+  </header>
+  <div class="sub" id="sub"></div>
+  <main class="body" id="body"></main>
+  <nav class="nav" id="nav"></nav>
+  <div class="sheet" id="sheet" hidden></div>
+  <div class="toast" id="toast"></div>
 </div>
-</aside>
-<main class="panel">
-<div class="script-head"><div><h2 id="hello">Сценарий</h2><small id="roleLabel">Редактируй блоки под свою задачу</small></div><div class="script-tools"><span class="tag" id="count">0 блоков</span></div></div>
-<div class="content"><input class="search" id="search" placeholder="Поиск по сценарию…"><div class="steps" id="steps"></div><div class="footer"><span>Script Helper · локальное хранение</span><span id="saveStatus">Автосохранение включено</span></div></div>
-</main>
-</div>
-</div>
-<button class="mini" id="floatingBtn" title="Открыть помощника">✦</button>
-<div class="modal" id="editModal"><div class="modal-box"><div class="modal-head"><h3 id="editTitle">Редактирование блока</h3><button data-close="editModal">✕</button></div><div class="form-grid"><div><label>Заголовок / этап</label><input id="editHeading"></div><div><label>Текст сценария</label><textarea id="editText" rows="8"></textarea></div><div><label>Изображение (URL или выбрать файл)</label><input id="editImageUrl" placeholder="https://…"><input type="file" id="editImageFile" accept="image/*" style="margin-top:8px"></div><div class="actions"><button class="primary" id="saveBlock">Сохранить блок</button><button data-close="editModal">Отмена</button></div></div></div></div>
-<div class="modal" id="importModal"><div class="modal-box"><div class="modal-head"><h3>Импорт сценария JSON</h3><button data-close="importModal">✕</button></div><label>Вставь JSON или выбери файл</label><textarea id="jsonInput" rows="12" placeholder='{"title":"Мой сценарий","steps":[…]}'></textarea><input type="file" id="jsonFile" accept=".json,application/json" style="margin-top:10px"><div class="actions" style="margin-top:12px"><button class="primary" id="applyImport">Загрузить сценарий</button><button data-close="importModal">Отмена</button></div></div></div>
-<div class="modal image-modal" id="imageModal"><div class="modal-box"><div class="modal-head"><h3>Просмотр изображения</h3><div class="actions"><button id="copyImage">Копировать изображение</button><button data-close="imageModal">✕</button></div></div><img id="bigImage" alt="Изображение блока"></div></div>
-<div class="toast" id="toast"></div>
+
 <script>
-(()=> {
-const $=id=>document.getElementById(id);
-const key='script-helper-v1';
-let data={version:1,profile:{name:'',role:''},title:'Демо-сценарий',steps:[
-{id:'s1',heading:'1. Приветствие',text:'Здравствуйте! Меня зовут [Имя], я ваш специалист. Удобно сейчас поговорить пару минут?\n\n[Подсказка: улыбнуться, говорить спокойно и доброжелательно.]',image:''},
-{id:'s2',heading:'2. Выяснение запроса',text:'Расскажите, пожалуйста, что сейчас для вас наиболее важно и какого результата хотелось бы достичь?\n\n[Слушаем, не перебиваем. Уточняем запрос.]',image:''},
-{id:'s3',heading:'3. Презентация решения',text:'Исходя из вашей задачи, предлагаю рассмотреть такой вариант…\n\n[Подставить нужный продукт или услугу. Объяснить пользу через запрос клиента.]',image:''},
-{id:'s4',heading:'4. Работа с возражением',text:'Понимаю вас. Давайте уточним: вас больше смущает стоимость, сроки или пока не совсем понятно, какую пользу это даст?\n\n[Не спорить с клиентом. Выяснить причину и ответить по существу.]',image:''},
-{id:'s5',heading:'5. Завершение',text:'Давайте зафиксируем следующий шаг: … Спасибо за ваше время! Если появятся вопросы, я на связи.',image:''}
-]};
-let editing=null;
-function save(){localStorage.setItem(key,JSON.stringify(data));$('saveStatus').textContent='Сохранено '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});}
-function load(){try{const x=JSON.parse(localStorage.getItem(key));if(x&&Array.isArray(x.steps))data=x}catch{}}
-function escapeHtml(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function render(){ $('userName').value=data.profile?.name||'';$('userRole').value=data.profile?.role||'';$('scriptName').value=data.title||'';$('hello').textContent=(data.profile?.name?data.profile.name+', ':'')+(data.title||'Сценарий');$('roleLabel').textContent=data.profile?.role||'Редактируй блоки под свою задачу';let q=$('search').value.toLowerCase();let filtered=data.steps.filter(s=>(s.heading+' '+s.text).toLowerCase().includes(q));$('count').textContent=data.steps.length+' блок'+(data.steps.length===1?'':data.steps.length<5?'а':'ов');$('steps').innerHTML=filtered.length?filtered.map(s=>'<article class="step"><div class="step-num">'+(data.steps.indexOf(s)+1)+'</div><div class="step-body"><div class="step-meta"><input aria-label="Заголовок блока" value="'+escapeHtml(s.heading)+'" data-heading="'+s.id+'"><span class="tag">'+(s.image?'Изображение':'Текст')+'</span></div><div class="step-text" tabindex="0" data-text="'+s.id+'">'+escapeHtml(s.text)+'</div>'+(s.image?'<img class="step-image" src="'+escapeHtml(s.image)+'" alt="Иллюстрация к блоку" data-view="'+s.id+'" onerror="this.style.display=\'none\'">':'')+'<div class="step-actions"><button data-edit="'+s.id+'">✎ Редактировать</button><button data-copy="'+s.id+'">Копировать текст</button><button data-up="'+s.id+'">↑</button><button data-down="'+s.id+'">↓</button><button class="danger" data-delete="'+s.id+'">Удалить</button></div></div></article>').join(''):'<div class="empty">Ничего не найдено. Добавь блок или измени запрос.</div>';}
-function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2100)}
-function openEdit(id=null){editing=id;let s=data.steps.find(x=>x.id===id)||{heading:'Новый блок',text:'',image:''};$('editHeading').value=s.heading;$('editText').value=s.text;$('editImageUrl').value=s.image?.startsWith('data:')?'':s.image;$('editImageFile').value='';$('editTitle').textContent=id?'Редактирование блока':'Новый блок';$('editModal').classList.add('open')}
-function addBlock(image=false){data.steps.push({id:'b'+Date.now(),heading:image?'Новый блок с изображением':'Новый текстовый блок',text:'',image:''});save();render();openEdit(data.steps[data.steps.length-1].id)}
-function exportJson(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='script-helper.json';a.click();URL.revokeObjectURL(a.href);toast('JSON экспортирован')}
-function close(id){$(id).classList.remove('open')}
-if(new URLSearchParams(location.search).get('embed')==='1')document.body.classList.add('embedded-mode');
-load();render();
-$('saveProfile').onclick=()=>{data.profile={name:$('userName').value.trim(),role:$('userRole').value.trim()};data.title=$('scriptName').value.trim()||'Сценарий';save();render();toast('Профиль сохранён')};
-$('scriptName').onchange=()=>{data.title=$('scriptName').value;save();render()};
-$('addBtn').onclick=$('addText').onclick=()=>addBlock(false);$('addImage').onclick=()=>addBlock(true);
-$('exportBtn').onclick=exportJson;$('importBtn').onclick=()=>{$('importModal').classList.add('open')};$('search').oninput=render;
-$('applyImport').onclick=()=>{try{let x=JSON.parse($('jsonInput').value);if(!Array.isArray(x.steps))throw Error('В JSON должен быть массив steps');data={version:1,profile:x.profile||data.profile,title:x.title||'Импортированный сценарий',steps:x.steps.map((s,i)=>({id:s.id||'i'+i,heading:s.heading||s.title||'Блок '+(i+1),text:s.text||s.content||'',image:s.image||''}))};save();render();close('importModal');toast('Сценарий загружен')}catch(e){toast('Ошибка JSON: '+e.message)}};
-$('jsonFile').onchange=async e=>{let f=e.target.files[0];if(f)$('jsonInput').value=await f.text()};
-$('resetBtn').onclick=()=>{if(confirm('Вернуть демо-сценарий? Текущие блоки будут заменены.')){localStorage.removeItem(key);data.steps=[];data.title='Новый сценарий';save();render();toast('Сценарий очищен')}};
-$('saveBlock').onclick=async()=>{let s=data.steps.find(x=>x.id===editing);if(!s){s={id:'b'+Date.now(),heading:'',text:'',image:''};data.steps.push(s)}s.heading=$('editHeading').value.trim()||'Без названия';s.text=$('editText').value;s.image=$('editImageUrl').value.trim();let f=$('editImageFile').files[0];if(f){if(f.size>2*1024*1024){toast('Изображение больше 2 МБ — используй URL или сожми файл');return} s.image=await new Promise((res,rej)=>{let r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)})}save();render();close('editModal');toast('Блок сохранён')};
-document.addEventListener('click',async e=>{let t=e.target;if(t.dataset.close)close(t.dataset.close);if(t.dataset.edit)openEdit(t.dataset.edit);if(t.dataset.delete){if(confirm('Удалить блок?')){data.steps=data.steps.filter(s=>s.id!==t.dataset.delete);save();render()}}if(t.dataset.copy){let s=data.steps.find(s=>s.id===t.dataset.copy);try{await navigator.clipboard.writeText(s.text);toast('Текст скопирован')}catch{toast('Не удалось скопировать — выдели текст вручную')}}if(t.dataset.up||t.dataset.down){let id=t.dataset.up||t.dataset.down,i=data.steps.findIndex(s=>s.id===id),j=i+(t.dataset.up?-1:1);if(j>=0&&j<data.steps.length){[data.steps[i],data.steps[j]]=[data.steps[j],data.steps[i]];save();render()}}if(t.dataset.view){let s=data.steps.find(s=>s.id===t.dataset.view);$('bigImage').src=s.image;$('imageModal').classList.add('open')}});
-document.addEventListener('change',e=>{if(e.target.dataset.heading){let s=data.steps.find(s=>s.id===e.target.dataset.heading);if(s){s.heading=e.target.value;save();render()}}});
-$('copyImage').onclick=async()=>{try{let r=await fetch($('bigImage').src),b=await r.blob();if(!b.type.startsWith('image/'))throw Error();await navigator.clipboard.write([new ClipboardItem({[b.type]:b})]);toast('Изображение скопировано')}catch{toast('Браузер не разрешил копирование. Сохрани изображение или открой в новой вкладке.')}};
+(() => {
+'use strict';
+/* ====================== утилиты ====================== */
+const LS_KEY = 'scriptHelper.pip.v1';
+const uid = () => Math.random().toString(36).slice(2, 9);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ICONS = {
+  edit:'<path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/>',
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/>',
+  pip:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><rect x="12" y="12" width="7" height="5" rx="1" fill="currentColor" stroke="none"/>',
+  back:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M8 10l-2 2 2 2M6 12h6"/>',
+  play:'<path d="M8 5l11 7-11 7z"/>', pause:'<path d="M8 5v14M16 5v14"/>',
+  copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/>',
+  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  up:'<path d="M6 14l6-6 6 6"/>', down:'<path d="M6 10l6 6 6-6"/>',
+  left:'<path d="M14 6l-6 6 6 6"/>', right:'<path d="M10 6l6 6-6 6"/>',
+  trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>', plus:'<path d="M12 5v14M5 12h14"/>', close:'<path d="M6 6l12 12M18 6L6 18"/>',
+  script:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/>',
+  shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+  list:'<path d="M9 7h11M9 12h11M9 17h11"/><path d="M4 7l1 1 1.6-2M4 12l1 1 1.6-2M4 17l1 1 1.6-2"/>',
+  note:'<path d="M5 4h14v12l-5 4H5z"/><path d="M14 20v-4h5"/>',
+  reset:'<path d="M4 12a8 8 0 112.5 5.8"/><path d="M4 18v-5h5"/>',
+  download:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>', upload:'<path d="M12 16V5M7 9l5-5 5 5M5 20h14"/>'
+};
+const ic = n => `<svg viewBox="0 0 24 24">${ICONS[n]||''}</svg>`;
 
-async function openHelperPiP(){
-  if(!('documentPictureInPicture' in window)){
-    toast('Document Picture-in-Picture не поддерживается. Открой сайт в актуальном Chrome или Edge.');
-    return;
-  }
-  try{
-    if(window.documentPictureInPicture.window && !window.documentPictureInPicture.window.closed){
-      window.documentPictureInPicture.window.focus();
-      return;
-    }
-    const pip=await window.documentPictureInPicture.requestWindow({width:420,height:680});
-    const frame=document.createElement('iframe');
-    const url=new URL(location.href);
-    url.searchParams.set('embed','1');
-    url.searchParams.set('pip','1');
-    frame.src=url.toString();
-    frame.title='Script Helper';
-    frame.style.cssText='display:block;position:absolute;inset:0;width:100%;height:100%;border:0;background:#0b0d12;z-index:1';
-    pip.document.documentElement.style.cssText='width:100%;height:100%;overflow:hidden';
-    pip.document.body.style.cssText='margin:0;width:100%;height:100%;overflow:hidden;background:#0b0d12;position:relative';
-    pip.document.body.append(frame);
-
-    pip.addEventListener('pagehide',()=>{frame.remove();launcher.remove()},{once:true});
-  }catch(err){
-    toast('Не удалось открыть PiP: '+(err?.message||'действие отменено'));
-  }
-}
-function makeLauncherDraggable(el){
-  let drag=null, suppressClick=false;
-  el.addEventListener('pointerdown',e=>{
-    if(e.button!==0 && e.pointerType==='mouse')return;
-    const transform=getComputedStyle(el).transform;
-    const matrix=transform==='none'?null:new DOMMatrixReadOnly(transform);
-    drag={x:e.clientX,y:e.clientY,tx:matrix?.m41||0,ty:matrix?.m42||0,moved:false};
-    el.setPointerCapture(e.pointerId);
-    el.style.cursor='grabbing';
-  });
-  el.addEventListener('pointermove',e=>{
-    if(!drag)return;
-    const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
-    if(!drag.moved && Math.hypot(dx,dy)<3)return;
-    drag.moved=true;
-    el.style.transform='translate3d('+(drag.tx+dx)+'px,'+(drag.ty+dy)+'px,0)';
-  });
-  const finish=()=>{
-    if(!drag)return;
-    if(drag.moved)suppressClick=true;
-    drag=null;
-    el.style.cursor='grab';
+/* ====================== данные по умолчанию ====================== */
+function makeDefault() {
+  const st = (title, min, steps) => ({ id: uid(), title, min, steps: steps.map(([t, x, tip]) => ({ id: uid(), title: t, text: x, tip: tip || '' })) });
+  return {
+    stages: [
+      st('Приветствие и контакт', 3, [
+        ['Приветствие', 'Здравствуйте, {имя}! Меня зовут {методист}, я методист школы. Мне хорошо слышно и видно вас — а как у вас со звуком и картинкой?', 'Улыбка, зрительный контакт с камерой. Назовите ученика по имени.'],
+        ['План урока', 'Сегодня у нас вводный урок, он займёт около 40 минут. Сначала познакомимся и поймём вашу цель, потом я проведу мини-урок по предмету «{предмет}», покажу платформу, а в конце обсудим, как лучше построить обучение. Вам удобно так?', 'Получите «да» — это первое согласие в разговоре.']
+      ]),
+      st('Знакомство и выяснение запроса', 7, [
+        ['Знакомство с учеником', '{имя}, расскажи немного о себе: в каком ты классе, что нравится в школе, чем увлекаешься? А как у тебя идут дела с предметом «{предмет}»?', 'Дайте ребёнку выговориться, не перебивайте. Отмечайте интересы — пригодятся в мини-уроке.'],
+        ['Цель и срок', 'С какой целью вы пришли к нам? Что хотелось бы получить через 3–6 месяцев? Есть ли конкретная дата — контрольная, экзамен, олимпиада?', 'Фиксируйте формулировки клиента дословно в заметках.'],
+        ['Трудности и опыт', 'Что сейчас даётся сложнее всего? Занимались ли раньше с репетитором или в школе? Что понравилось, а что — нет?', 'Это ключ к рекомендации в конце урока.'],
+        ['Резюмирование', 'Давайте проверю, правильно ли я вас услышал(а): цель — {цель}, основные трудности — … Всё верно? Что-то добавите?', 'Используйте слова клиента.']
+      ]),
+      st('Мини-урок и диагностика', 20, [
+        ['Переход к уроку', 'Отлично, теперь давайте посмотрим на практике, на каком уровне вы сейчас. Я включу демонстрацию экрана — готовы?', 'Включите демонстрацию и доску заранее.'],
+        ['Диагностика', 'Начнём с нескольких заданий. Не переживай, {имя}, это не оценка — мне важно понять, с чего лучше начать.', 'Идите от простого к сложному, фиксируйте пробелы.'],
+        ['Объяснение темы', 'Смотри, это работает вот так… Попробуй теперь сам(а) — я рядом и подскажу.', 'Объясняйте на примере из интересов ребёнка.'],
+        ['Закрепление и похвала', 'Видишь, {имя}, ты уже справился(ась) с задачей, которая в начале казалась сложной! Особенно хорошо получилось…', 'Хвалите конкретно: за что именно.']
+      ]),
+      st('Знакомство с платформой', 6, [
+        ['Показ платформы', 'Покажу, как у нас всё устроено: вот интерактивная доска, чат, раздел с домашними заданиями, а все уроки записываются — можно пересматривать.', 'Покажите 3–4 ключевые функции, без перегруза.']
+      ]),
+      st('Рекомендация и формат', 5, [
+        ['Итоги диагностики', 'Что я увидел(а) на уроке: сильные стороны — …, зоны роста — …. Для цели «{цель}» важно сначала проработать…', 'Опирайтесь на факты урока.'],
+        ['Рекомендация по формату', 'Я бы рекомендовал(а) заниматься … раза в неделю по 60 минут. Так вы придёте к цели к … и будете двигаться без перегрузки.', 'Сначала рекомендация, потом уточнение об удобстве.']
+      ]),
+      st('Завершение и следующий шаг', 4, [
+        ['Обратная связь', 'Как вам урок по шкале от 1 до 10? Что было самым полезным? Что бы вы хотели изменить?', 'Если оценка ниже 8 — уточните, что помогло бы поставить 10.'],
+        ['Договорённость', 'Если вам всё подходит — давайте сейчас подберём расписание и преподавателя, чтобы вы начали заниматься уже на этой неделе. Какие дни и время вам удобнее?', 'Предлагайте конкретный выбор, а не «подумайте».'],
+        ['Прощание', 'Спасибо за урок, {имя}! Вы молодец. Все материалы и запись урока я отправлю после встречи. До связи!', 'Не забудьте заполнить заметки сразу после урока.']
+      ])
+    ],
+    objections: [
+      { id: uid(), cat: 'Цена', q: 'Дорого', a: 'Понимаю вас, вопрос бюджета действительно важен. Скажите, с чем вы сравниваете? Давайте посмотрим на результат: за что вы платите — персональный план, записи уроков и контроль прогресса. Можно начать с небольшого пакета и оценить эффект.' },
+      { id: uid(), cat: 'Решение', q: 'Нужно подумать / посоветоваться', a: 'Конечно, решение важное. Чтобы мне помочь вам с ним, подскажите: что именно вы хотите обдумать — формат, стоимость, преподавателя? Давайте я отвечу на эти вопросы сейчас, а если нужно — созвонимся втроём с ребёнком/супругом.' },
+      { id: uid(), cat: 'Ребёнок', q: 'Ребёнок не хочет заниматься', a: 'Это частая ситуация. Как раз поэтому мы строим занятия через интересы ребёнка и короткие победы. Вы видели, как {имя} включился на мини-уроке? Предлагаю начать с 2–3 занятий и посмотреть на динамику.' },
+      { id: uid(), cat: 'Время', q: 'Нет времени', a: 'Понимаю, график плотный. Занятия онлайн — не нужно тратить время на дорогу, расписание гибкое, любое занятие можно перенести. Какие слоты у вас обычно свободны?' },
+      { id: uid(), cat: 'Решение', q: 'Уже занимаемся с другим репетитором', a: 'Здорово, что вы уделяете внимание обучению! Что вас устраивает, а чего не хватает в текущих занятиях? Мы можем быть дополнением или заменой — ориентируйтесь на результат.' },
+      { id: uid(), cat: 'Формат', q: 'Не уверены, что онлайн работает', a: 'Это нормальное сомнение. Вы только что сами увидели, как проходит урок: доска, общение, задания в реальном времени — и все уроки записываются. Что вам показалось неудобным?' },
+      { id: uid(), cat: 'Формат', q: 'Хочу другого преподавателя', a: 'Конечно, важно, чтобы ребёнку было комфортно. Расскажите, какого преподавателя вы себе представляете — по характеру, темпу, опыту? Я подберу варианты, а пробное занятие можно провести с новым педагогом.' },
+      { id: uid(), cat: 'Время', q: 'Давайте начнём позже', a: 'Понимаю. Подскажите, чего вы ждёте к началу занятий? Чем раньше начать, тем меньше придётся навёрстывать. Давайте зафиксируем хотя бы предварительное время, чтобы сохранить место.' }
+    ],
+    checklist: [
+      'Проверил(а) звук, камеру и демонстрацию экрана до урока',
+      'Поздоровался(ась), представился(ась), назвал(а) ученика по имени',
+      'Озвучил(а) план и длительность урока',
+      'Выяснил(а) цель и срок',
+      'Выяснил(а) трудности и прошлый опыт',
+      'Провёл(а) диагностику и мини-урок',
+      'Похвалил(а) ребёнка конкретно',
+      'Показал(а) платформу',
+      'Дал(а) рекомендацию по формату и частоте занятий',
+      'Отработал(а) возражения: присоединиться → уточнить → аргумент',
+      'Договорился(ась) о следующем шаге',
+      'Заполнил(а) заметки после урока'
+    ].map(text => ({ id: uid(), text })),
+    settings: { warn1: 30, warn2: 45 }
   };
-  el.addEventListener('pointerup',finish);
-  el.addEventListener('pointercancel',finish);
-  el.addEventListener('click',e=>{
-    if(suppressClick){e.preventDefault();e.stopPropagation();suppressClick=false;return;}
-    openHelperPiP();
-  });
 }
-$('pipBtn').onclick=openHelperPiP;
-makeLauncherDraggable($('floatingBtn'));
-$('miniBtn').onclick=()=>{document.body.classList.toggle('mini-mode');$('miniBtn').textContent=document.body.classList.contains('mini-mode')?'↙ Полный режим':'↗ Мини-режим'};
+const makeSession = () => ({ profile: { student: '', grade: '', subject: '', methodist: '', goal: '' }, notes: '', done: {}, checks: {}, stage: 0, tab: 'script', timer: { base: 0, startedAt: null } });
 
-document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();save();toast('Сохранено')}});
+let S;
+try { S = JSON.parse(localStorage.getItem(LS_KEY)); } catch (e) { S = null; }
+if (!S || !S.data || !S.session) S = { data: makeDefault(), session: makeSession() };
+S.session = Object.assign(makeSession(), S.session);
+S.session.profile = Object.assign(makeSession().profile, S.session.profile);
+S.data.settings = Object.assign({ warn1: 30, warn2: 45 }, S.data.settings);
+
+const V = { edit: false, menu: false, sheet: false, search: '', cat: 'all' };
+let saveT;
+const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch (e) {} }, 200); };
+const flush = () => { try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch (e) {} };
+
+/* ====================== DOM ====================== */
+const app = document.getElementById('app');
+const slot = document.getElementById('slot');
+const away = document.getElementById('away');
+const $ = id => document.getElementById(id);
+const bodyEl = $('body'), subEl = $('sub'), navEl = $('nav'), sheetEl = $('sheet'), toastEl = $('toast');
+
+const stages = () => S.data.stages;
+const curIdx = () => Math.min(Math.max(S.session.stage, 0), Math.max(stages().length - 1, 0));
+const curStage = () => stages()[curIdx()];
+const stageById = id => stages().find(s => s.id === id);
+const stepOf = (sid, id) => stageById(sid)?.steps.find(x => x.id === id);
+const stageStart = i => stages().slice(0, i).reduce((a, s) => a + (+s.min || 0), 0);
+const stageDone = s => s.steps.length > 0 && s.steps.every(x => S.session.done[x.id]);
+
+function vars() {
+  const p = S.session.profile;
+  return { 'имя': p.student, 'ученик': p.student, 'класс': p.grade, 'предмет': p.subject, 'методист': p.methodist, 'цель': p.goal };
+}
+const fill = t => esc(t).replace(/\{([^{}]+)\}/g, (m, k) => {
+  const v = vars()[k.trim().toLowerCase()];
+  return v ? `<span class="v">${esc(v)}</span>` : `<mark>${k}</mark>`;
+});
+const plain = t => String(t || '').replace(/\{([^{}]+)\}/g, (m, k) => vars()[k.trim().toLowerCase()] || '…');
+
+function toast(msg) {
+  toastEl.textContent = msg; toastEl.classList.add('show');
+  clearTimeout(toast.t); toast.t = setTimeout(() => toastEl.classList.remove('show'), 1800);
+}
+const win = () => app.ownerDocument.defaultView || window;
+async function copy(text) {
+  try { await win().navigator.clipboard.writeText(text); toast('Скопировано'); return; } catch (e) {}
+  try {
+    const d = app.ownerDocument, ta = d.createElement('textarea');
+    ta.value = text; ta.style.cssText = 'position:fixed;opacity:0'; d.body.appendChild(ta); ta.select();
+    d.execCommand('copy'); ta.remove(); toast('Скопировано');
+  } catch (e) { toast('Не удалось скопировать'); }
+}
+const ask = msg => win().confirm(msg);
+
+/* ====================== таймер ====================== */
+const elapsed = () => S.session.timer.base + (S.session.timer.startedAt ? Date.now() - S.session.timer.startedAt : 0);
+function fmt(ms) {
+  const s = Math.floor(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60;
+  const p = n => String(n).padStart(2, '0');
+  return h ? `${h}:${p(m)}:${p(ss)}` : `${p(m)}:${p(ss)}`;
+}
+function tick() {
+  const ms = elapsed(), min = ms / 60000, running = !!S.session.timer.startedAt;
+  $('tTxt').textContent = fmt(ms);
+  const t = $('timer');
+  t.classList.toggle('paused', !running && ms > 0);
+  t.classList.toggle('w30', S.data.settings.warn1 > 0 && min >= S.data.settings.warn1 && !(S.data.settings.warn2 > 0 && min >= S.data.settings.warn2));
+  t.classList.toggle('w45', S.data.settings.warn2 > 0 && min >= S.data.settings.warn2);
+  const ic1 = running ? 'pause' : 'play';
+  if ($('tIcon').dataset.i !== ic1) { $('tIcon').dataset.i = ic1; $('tIcon').innerHTML = ICONS[ic1]; }
+  updatePace(min, running);
+}
+function updatePace(min, running) {
+  const el = $('pace'); if (!el) return;
+  const i = curIdx(), end = stageStart(i) + (+curStage()?.min || 0);
+  if (!running && min === 0) { el.className = 'pace'; el.textContent = `${stageStart(i)}–${end} мин`; return; }
+  const late = min > end;
+  el.className = 'pace' + (late ? ' late' : '');
+  el.textContent = late ? `⏱ +${Math.ceil(min - end)} мин к плану` : `${stageStart(i)}–${end} мин`;
+}
+
+/* ====================== рендер ====================== */
+function renderHeader() {
+  const p = S.session.profile;
+  $('whoName').textContent = p.student || 'Новый ученик';
+  const sub = [p.grade && p.grade + ' класс', p.subject].filter(Boolean).join(' · ');
+  $('whoSub').textContent = sub || 'Заполните данные во вкладке «Заметки»';
+  $('btnEdit').innerHTML = ic('edit'); $('btnEdit').classList.toggle('on', V.edit);
+  app.querySelector('[data-act="settings"]').innerHTML = ic('gear');
+  const inPip = app.classList.contains('in-pip');
+  $('btnPip').innerHTML = ic(inPip ? 'back' : 'pip');
+  $('btnPip').title = inPip ? 'Вернуть на страницу' : 'Окно поверх всех';
+}
+function renderSub() {
+  subEl.hidden = S.session.tab !== 'script';
+  if (subEl.hidden) return;
+  const i = curIdx(), st = curStage();
+  if (!st) { subEl.innerHTML = ''; return; }
+  subEl.innerHTML = `
+    <div class="sub-row">
+      <button class="stage-btn" data-act="menu"><span class="n">${i + 1}</span><span class="t">${esc(st.title)}</span>${ic('down')}</button>
+      <span class="pace" id="pace"></span>
+    </div>
+    <div class="prog">${stages().map((s, k) => `<i class="${stageDone(s) ? 'd' : ''} ${k === i ? 'c' : ''}" data-act="stage-go" data-i="${k}" title="${esc(s.title)}"></i>`).join('')}</div>
+    ${V.menu ? `<div class="menu">${stages().map((s, k) => {
+      const d = s.steps.filter(x => S.session.done[x.id]).length;
+      return `<button class="${k === i ? 'on' : ''}" data-act="stage-go" data-i="${k}"><span class="n">${k + 1}</span><span class="tt">${esc(s.title)}</span><small>${d}/${s.steps.length}</small></button>`;
+    }).join('')}</div>` : ''}`;
+  tick();
+}
+function renderNav() {
+  const tabs = [['script', 'script', 'Сценарий'], ['obj', 'shield', 'Возражения'], ['check', 'list', 'Чек-лист'], ['notes', 'note', 'Заметки']];
+  navEl.innerHTML = tabs.map(([k, i, l]) => `<button class="${S.session.tab === k ? 'on' : ''}" data-act="tab" data-t="${k}">${ic(i)}<span>${l}</span></button>`).join('');
+}
+const editBanner = () => V.edit ? `<div class="edit-banner">${ic('edit')} Режим редактирования — изменения сохраняются автоматически</div>` : '';
+
+function renderScript() {
+  const st = curStage(), i = curIdx();
+  if (!st) return `${editBanner()}<div class="empty">Этапов нет.</div><button class="add" data-act="stage-add">${ic('plus')} Добавить этап</button>`;
+  let h = editBanner();
+  h += `<div class="stage-head"><h2>${esc(st.title)}</h2><div class="meta">${stageStart(i)}–${stageStart(i) + (+st.min || 0)} мин · шагов: ${st.steps.length}</div></div>`;
+  if (V.edit) {
+    h += `<div class="group"><h4>Этап</h4><div class="two"><div><input data-in="stageTitle" data-sid="${st.id}" value="${esc(st.title)}" placeholder="Название этапа"></div><div><input type="number" min="0" data-in="stageMin" data-sid="${st.id}" value="${st.min}" title="Минут"></div></div>
+      <div class="btns"><button class="btn sm gh" data-act="stage-left">${ic('left')} Раньше</button><button class="btn sm gh" data-act="stage-right">Позже ${ic('right')}</button><button class="btn sm dg" data-act="stage-del">${ic('trash')} Удалить этап</button></div></div>`;
+  }
+  st.steps.forEach((s, k) => {
+    if (V.edit) {
+      h += `<article class="card"><div class="form">
+        <input data-in="stepTitle" data-sid="${st.id}" data-id="${s.id}" value="${esc(s.title)}" placeholder="Заголовок шага">
+        <textarea class="auto" data-in="stepText" data-sid="${st.id}" data-id="${s.id}" placeholder="Что говорим. Переменные: {имя}, {класс}, {предмет}, {методист}, {цель}">${esc(s.text)}</textarea>
+        <textarea class="auto" data-in="stepTip" data-sid="${st.id}" data-id="${s.id}" placeholder="Подсказка (необязательно)" style="min-height:40px">${esc(s.tip)}</textarea>
+        <div class="btns" style="margin:0"><button class="btn sm gh" data-act="step-up" data-id="${s.id}" ${k === 0 ? 'disabled style="opacity:.4"' : ''}>${ic('up')}</button><button class="btn sm gh" data-act="step-down" data-id="${s.id}" ${k === st.steps.length - 1 ? 'disabled style="opacity:.4"' : ''}>${ic('down')}</button><button class="btn sm dg" data-act="step-del" data-id="${s.id}">${ic('trash')} Удалить</button></div></div></article>`;
+    } else {
+      const d = !!S.session.done[s.id];
+      h += `<article class="card ${d ? 'done' : ''}"><div class="c-top"><button class="chk ${d ? 'on' : ''}" data-act="done" data-id="${s.id}" title="Отметить выполненным">${ic('check')}</button><h3>${esc(s.title)}</h3><button class="ib sm" data-act="copy-step" data-id="${s.id}" title="Скопировать текст">${ic('copy')}</button></div>
+        <div class="say">${fill(s.text)}</div>${s.tip ? `<div class="tip"><span>${fill(s.tip)}</span></div>` : ''}</article>`;
+    }
+  });
+  if (V.edit) h += `<button class="add" data-act="step-add">${ic('plus')} Добавить шаг</button><button class="add" data-act="stage-add">${ic('plus')} Добавить этап</button>`;
+  else {
+    const prev = stages()[i - 1], next = stages()[i + 1];
+    h += `<div class="stage-nav">${prev ? `<button class="btn gh grow" data-act="stage-prev">${ic('left')} Назад</button>` : ''}${next ? `<button class="btn pr grow" data-act="stage-next">Далее: ${esc(next.title.length > 22 ? next.title.slice(0, 21) + '…' : next.title)} ${ic('right')}</button>` : `<button class="btn pr grow" data-act="finish">${ic('check')} Урок завершён</button>`}</div>`;
+  }
+  return h;
+}
+function objCats() { return [...new Set(S.data.objections.map(o => o.cat).filter(Boolean))]; }
+function objList() {
+  const q = V.search.trim().toLowerCase();
+  const items = S.data.objections.filter(o => (V.cat === 'all' || o.cat === V.cat) && (!q || (o.q + ' ' + o.a).toLowerCase().includes(q)));
+  if (V.edit) return items.map(o => `<div class="card"><div class="form">
+      <div class="two"><input data-in="objQ" data-id="${o.id}" value="${esc(o.q)}" placeholder="Возражение"><input data-in="objCat" data-id="${o.id}" value="${esc(o.cat)}" placeholder="Тема"></div>
+      <textarea class="auto" data-in="objA" data-id="${o.id}" placeholder="Ответ">${esc(o.a)}</textarea>
+      <div class="btns" style="margin:0"><button class="btn sm dg" data-act="obj-del" data-id="${o.id}">${ic('trash')} Удалить</button></div></div></div>`).join('')
+    + `<button class="add" data-act="obj-add">${ic('plus')} Добавить возражение</button>`;
+  if (!items.length) return '<div class="empty">Ничего не найдено</div>';
+  return items.map(o => `<details class="obj"><summary><span class="cat">${esc(o.cat || '—')}</span><span class="q">${esc(o.q)}</span></summary><div class="ans"><div class="say">${fill(o.a)}</div><div class="row"><button class="btn sm" data-act="obj-copy" data-id="${o.id}">${ic('copy')} Копировать ответ</button></div></div></details>`).join('');
+}
+function renderObj() {
+  const chips = ['all', ...objCats()].map(c => `<button class="chip ${V.cat === c ? 'on' : ''}" data-act="obj-cat" data-c="${esc(c)}">${c === 'all' ? 'Все' : esc(c)}</button>`).join('');
+  return `${editBanner()}<input data-in="search" placeholder="Поиск по возражениям…" value="${esc(V.search)}"><div class="chips">${chips}</div><div id="objList">${objList()}</div>`;
+}
+function renderCheck() {
+  const items = S.data.checklist, n = items.filter(c => S.session.checks[c.id]).length, pc = items.length ? Math.round(n / items.length * 100) : 0;
+  let h = editBanner() + `<div class="stage-head"><h2>Чек-лист урока</h2><div class="meta">Выполнено ${n} из ${items.length} · ${pc}%</div></div><div class="progress"><i style="width:${pc}%"></i></div>`;
+  if (V.edit) {
+    h += items.map(c => `<div class="erow"><input data-in="chkText" data-id="${c.id}" value="${esc(c.text)}"><button class="ib dg" data-act="chk-del" data-id="${c.id}">${ic('trash')}</button></div>`).join('');
+    h += `<button class="add" data-act="chk-add">${ic('plus')} Добавить пункт</button>`;
+  } else {
+    h += items.map(c => { const d = !!S.session.checks[c.id]; return `<button class="chk-row ${d ? 'done' : ''}" data-act="chk" data-id="${c.id}"><span class="chk ${d ? 'on' : ''}">${ic('check')}</span><span class="tx">${esc(c.text)}</span></button>`; }).join('');
+    h += `<div class="btns"><button class="btn gh" data-act="chk-reset">${ic('reset')} Сбросить отметки</button></div>`;
+  }
+  return h;
+}
+function renderNotes() {
+  const p = S.session.profile;
+  const f = (k, l, ph) => `<div><label>${l}</label><input data-in="profile" data-key="${k}" value="${esc(p[k])}" placeholder="${ph}"></div>`;
+  const tags = [['🎯', 'Цель'], ['⚠️', 'Трудности'], ['👪', 'Родитель'], ['📅', 'Срок / экзамен'], ['💬', 'Возражение'], ['✅', 'Договорённость']];
+  return `<div class="group"><h4>Данные урока</h4><div class="form">
+      ${f('student', 'Имя ученика', 'Например, Аня')}
+      <div class="two" style="grid-template-columns:90px 1fr">${f('grade', 'Класс', '7')}${f('subject', 'Предмет', 'Математика')}</div>
+      ${f('methodist', 'Методист', 'Ваше имя')}
+      ${f('goal', 'Цель клиента', 'Подтянуть оценки к концу четверти')}</div>
+      <div style="font-size:11px;color:var(--mu);margin-top:8px">Эти данные подставляются в текст сценария вместо {имя}, {класс}, {предмет}, {методист}, {цель}.</div></div>
+    <div class="group"><h4>Заметки по ходу урока</h4>
+      <div class="chips" style="margin-top:0">${tags.map(([e, t]) => `<button class="chip" data-act="tag" data-e="${e}" data-t="${esc(t)}">${e} ${t}</button>`).join('')}</div>
+      <textarea class="auto" id="notesTa" data-in="notes" style="min-height:140px" placeholder="Заметки с отметкой времени урока…">${esc(S.session.notes)}</textarea>
+      <div class="btns"><button class="btn" data-act="copy-notes">${ic('copy')} Копировать</button><button class="btn gh" data-act="clear-notes">${ic('trash')} Очистить</button></div></div>`;
+}
+function renderBody() {
+  const keep = bodyEl.scrollTop, t = S.session.tab;
+  bodyEl.innerHTML = t === 'script' ? renderScript() : t === 'obj' ? renderObj() : t === 'check' ? renderCheck() : renderNotes();
+  bodyEl.querySelectorAll('textarea.auto').forEach(autosize);
+  bodyEl.scrollTop = keep;
+}
+function autosize(el) { el.style.height = 'auto'; el.style.height = Math.max(el.scrollHeight + 2, 40) + 'px'; }
+
+function renderSheet() {
+  sheetEl.hidden = !V.sheet;
+  if (!V.sheet) { sheetEl.innerHTML = ''; return; }
+  const s = S.data.settings;
+  sheetEl.innerHTML = `<div class="panel"><div class="top"><h3>Настройки</h3><button class="ib" data-act="close-sheet">${ic('close')}</button></div>
+    <div class="set"><div class="l">Режим редактирования<small>Правка сценария, возражений и чек-листа</small></div><button class="switch ${V.edit ? 'on' : ''}" data-act="edit"></button></div>
+    <div class="set"><div class="l">Предупреждение (мин)<small>Жёлтый таймер</small></div><input type="number" min="0" data-in="set" data-key="warn1" value="${s.warn1}"></div>
+    <div class="set"><div class="l">Критично (мин)<small>Красный пульсирующий таймер</small></div><input type="number" min="0" data-in="set" data-key="warn2" value="${s.warn2}"></div>
+    <div class="btns">
+      <button class="btn" data-act="reset-timer">${ic('reset')} Сбросить таймер</button>
+      <button class="btn" data-act="reset-progress">${ic('check')} Сбросить отметки</button>
+      <button class="btn pr" data-act="new-lesson">${ic('plus')} Новый урок</button></div>
+    <div class="set" style="margin-top:8px"><div class="l">Сценарий (JSON)<small>Этапы, возражения, чек-лист. Без данных ученика.</small></div></div>
+    <div class="btns" style="margin-top:0">
+      <button class="btn" data-act="export">${ic('download')} Скачать</button>
+      <button class="btn" data-act="export-copy">${ic('copy')} Копировать</button>
+      <button class="btn" data-act="import">${ic('upload')} Из файла</button>
+      <button class="btn" data-act="import-clip">${ic('upload')} Из буфера</button>
+      <button class="btn dg" data-act="reset-script">${ic('reset')} Сценарий по умолчанию</button></div></div>`;
+}
+function render() { renderHeader(); renderSub(); renderBody(); renderNav(); renderSheet(); tick(); }
+
+/* ====================== действия ====================== */
+function move(arr, i, d) { const j = i + d; if (j < 0 || j >= arr.length) return; [arr[i], arr[j]] = [arr[j], arr[i]]; }
+function exportData() { const { stages, objections, checklist, settings } = S.data; return JSON.stringify({ app: 'script-helper', version: 1, stages, objections, checklist, settings }, null, 2); }
+function importData(txt) {
+  try {
+    const d = JSON.parse(txt);
+    if (!Array.isArray(d.stages)) throw 0;
+    d.stages.forEach(s => { s.id = s.id || uid(); s.steps = (s.steps || []).map(x => ({ id: x.id || uid(), title: x.title || '', text: x.text || '', tip: x.tip || '' })); s.min = +s.min || 0; });
+    S.data = { stages: d.stages, objections: (d.objections || []).map(o => ({ id: o.id || uid(), cat: o.cat || '', q: o.q || '', a: o.a || '' })), checklist: (d.checklist || []).map(c => ({ id: c.id || uid(), text: c.text || '' })), settings: Object.assign({ warn1: 30, warn2: 45 }, d.settings) };
+    S.session.stage = 0; V.sheet = false; render(); save(); toast('Сценарий импортирован');
+  } catch (e) { toast('Неверный формат JSON'); }
+}
+function toggleTimer() {
+  const t = S.session.timer;
+  if (t.startedAt) { t.base += Date.now() - t.startedAt; t.startedAt = null; } else t.startedAt = Date.now();
+  tick(); save();
+}
+function goStage(i) { S.session.stage = Math.max(0, Math.min(i, stages().length - 1)); V.menu = false; renderSub(); renderBody(); bodyEl.scrollTop = 0; save(); }
+
+app.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]'); 
+  if (!el) { if (V.menu && !e.target.closest('.menu')) { V.menu = false; renderSub(); } if (V.sheet && e.target === sheetEl) { V.sheet = false; renderSheet(); } return; }
+  const a = el.dataset.act, id = el.dataset.id, st = curStage(), d = el.dataset;
+  switch (a) {
+    case 'timer': toggleTimer(); return;
+    case 'edit': V.edit = !V.edit; render(); return;
+    case 'settings': V.sheet = true; renderSheet(); return;
+    case 'close-sheet': V.sheet = false; renderSheet(); return;
+    case 'pip': togglePip(); return;
+    case 'menu': V.menu = !V.menu; renderSub(); return;
+    case 'tab': S.session.tab = d.t; V.menu = false; render(); save(); return;
+    case 'stage-go': goStage(+d.i); return;
+    case 'stage-prev': goStage(curIdx() - 1); return;
+    case 'stage-next': goStage(curIdx() + 1); return;
+    case 'finish': { const s = S.session.timer; if (s.startedAt) toggleTimer(); toast('Не забудьте заполнить заметки ✍️'); S.session.tab = 'check'; render(); save(); return; }
+    case 'done': S.session.done[id] = !S.session.done[id]; renderBody(); renderSub(); break;
+    case 'copy-step': copy(plain(stepOf(st.id, id).text)); return;
+    case 'stage-add': { const n = { id: uid(), title: 'Новый этап', min: 5, steps: [] }; stages().splice(curIdx() + 1, 0, n); S.session.stage = curIdx() + 1; render(); break; }
+    case 'stage-del': if (ask('Удалить этап «' + st.title + '»?')) { stages().splice(curIdx(), 1); S.session.stage = Math.max(0, curIdx() - 1); render(); } break;
+    case 'stage-left': move(stages(), curIdx(), -1); S.session.stage = Math.max(0, curIdx() - 1); render(); break;
+    case 'stage-right': move(stages(), curIdx(), 1); S.session.stage = Math.min(stages().length - 1, curIdx() + 1); render(); break;
+    case 'step-add': st.steps.push({ id: uid(), title: 'Новый шаг', text: '', tip: '' }); renderBody(); bodyEl.scrollTop = bodyEl.scrollHeight; break;
+    case 'step-up': move(st.steps, st.steps.findIndex(x => x.id === id), -1); renderBody(); break;
+    case 'step-down': move(st.steps, st.steps.findIndex(x => x.id === id), 1); renderBody(); break;
+    case 'step-del': st.steps = st.steps.filter(x => x.id !== id); renderBody(); renderSub(); break;
+    case 'obj-cat': V.cat = d.c; renderBody(); return;
+    case 'obj-add': S.data.objections.push({ id: uid(), cat: V.cat !== 'all' ? V.cat : '', q: 'Новое возражение', a: '' }); renderBody(); break;
+    case 'obj-del': S.data.objections = S.data.objections.filter(o => o.id !== id); renderBody(); break;
+    case 'obj-copy': copy(plain(S.data.objections.find(o => o.id === id).a)); return;
+    case 'chk': S.session.checks[id] = !S.session.checks[id]; renderBody(); break;
+    case 'chk-reset': S.session.checks = {}; renderBody(); break;
+    case 'chk-add': S.data.checklist.push({ id: uid(), text: '' }); renderBody(); break;
+    case 'chk-del': S.data.checklist = S.data.checklist.filter(c => c.id !== id); renderBody(); break;
+    case 'tag': {
+      const ta = $('notesTa'), line = `${S.session.notes && !S.session.notes.endsWith('\n') ? '\n' : ''}[${fmt(elapsed())}] ${d.e} ${d.t}: `;
+      S.session.notes += line; ta.value = S.session.notes; autosize(ta); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); break;
+    }
+    case 'copy-notes': copy(S.session.notes); return;
+    case 'clear-notes': if (S.session.notes && ask('Очистить заметки?')) { S.session.notes = ''; renderBody(); } break;
+    case 'reset-timer': S.session.timer = { base: 0, startedAt: null }; tick(); toast('Таймер сброшен'); break;
+    case 'reset-progress': S.session.done = {}; S.session.checks = {}; render(); toast('Отметки сброшены'); break;
+    case 'new-lesson': if (ask('Начать новый урок? Данные ученика, заметки, отметки и таймер будут очищены.')) { const sess = makeSession(); sess.profile.methodist = S.session.profile.methodist; S.session = sess; V.sheet = false; render(); toast('Новый урок'); } break;
+    case 'reset-script': if (ask('Вернуть сценарий, возражения и чек-лист к варианту по умолчанию? Ваши правки будут потеряны.')) { S.data = makeDefault(); S.session.stage = 0; V.sheet = false; render(); toast('Сценарий восстановлен'); } break;
+    case 'export': { const d2 = app.ownerDocument, b = new Blob([exportData()], { type: 'application/json' }), u = URL.createObjectURL(b), l = d2.createElement('a'); l.href = u; l.download = 'script-helper.json'; d2.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); return; }
+    case 'export-copy': copy(exportData()); return;
+    case 'import': { const d2 = app.ownerDocument, inp = d2.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json'; inp.onchange = () => { const f = inp.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => importData(r.result); r.readAsText(f); }; inp.click(); return; }
+    case 'import-clip': win().navigator.clipboard.readText().then(importData).catch(() => toast('Нет доступа к буферу обмена')); return;
+  }
+  save();
+});
+
+app.addEventListener('input', e => {
+  const t = e.target, k = t.dataset.in; if (!k) return;
+  const v = t.value, d = t.dataset;
+  switch (k) {
+    case 'profile': S.session.profile[d.key] = v; renderHeader(); break;
+    case 'notes': S.session.notes = v; break;
+    case 'stageTitle': stageById(d.sid).title = v; renderSub(); break;
+    case 'stageMin': stageById(d.sid).min = Math.max(0, +v || 0); renderSub(); break;
+    case 'stepTitle': stepOf(d.sid, d.id).title = v; break;
+    case 'stepText': stepOf(d.sid, d.id).text = v; break;
+    case 'stepTip': stepOf(d.sid, d.id).tip = v; break;
+    case 'objQ': S.data.objections.find(o => o.id === d.id).q = v; break;
+    case 'objA': S.data.objections.find(o => o.id === d.id).a = v; break;
+    case 'objCat': S.data.objections.find(o => o.id === d.id).cat = v; break;
+    case 'chkText': S.data.checklist.find(c => c.id === d.id).text = v; break;
+    case 'set': S.data.settings[d.key] = Math.max(0, +v || 0); tick(); break;
+    case 'search': V.search = v; $('objList').innerHTML = objList(); return;
+  }
+  if (t.tagName === 'TEXTAREA' && t.classList.contains('auto')) autosize(t);
+  save();
+});
+
+/* ====================== Picture-in-Picture ====================== */
+let pipWin = null;
+function pipActive() { return pipWin && !pipWin.closed; }
+function setupWindow(w) {
+  const d = w.document;
+  if (!d.querySelector('meta[charset]')) { const m = d.createElement('meta'); m.setAttribute('charset', 'utf-8'); d.head.appendChild(m); }
+  d.title = 'Script Helper';
+  const style = document.getElementById('sh-style').cloneNode(true);
+  d.head.appendChild(style);
+  const fix = d.createElement('style');
+  fix.textContent = 'html,body{margin:0;height:100%;overflow:hidden;background:#fff}';
+  d.head.appendChild(fix);
+  app.classList.add('in-pip');
+  d.body.appendChild(app);
+  away.hidden = false;
+  pipWin = w;
+  const back = () => { if (pipWin !== w) return; pipWin = null; app.classList.remove('in-pip'); slot.appendChild(app); away.hidden = true; render(); };
+  w.addEventListener('pagehide', back);
+  w.addEventListener('unload', back);
+  render();
+}
+async function openPip() {
+  if (pipActive()) { pipWin.focus && pipWin.focus(); return; }
+  let w = null;
+  if ('documentPictureInPicture' in window) {
+    try { w = await window.documentPictureInPicture.requestWindow({ width: 430, height: 720 }); }
+    catch (err) { console.warn('Document PiP недоступен:', err); }
+  }
+  if (!w) {
+    w = window.open('', 'script-helper-window', 'popup=yes,width=430,height=720,left=40,top=40');
+    if (!w) { toast('Разрешите всплывающие окна для этой страницы'); return; }
+    w.document.open(); w.document.write('<!doctype html><html lang="ru"><head><meta charset="utf-8"></head><body></body></html>'); w.document.close();
+    if (!('documentPictureInPicture' in window)) toast('PiP не поддерживается — открыто обычное окно');
+  }
+  setupWindow(w);
+}
+function closePip() {
+  if (!pipActive()) return;
+  const w = pipWin;
+  app.classList.remove('in-pip'); slot.appendChild(app); away.hidden = true; pipWin = null;
+  try { w.close(); } catch (e) {}
+  render();
+}
+function togglePip() { pipActive() ? closePip() : openPip(); }
+document.getElementById('heroPip').addEventListener('click', openPip);
+document.getElementById('returnBtn').addEventListener('click', closePip);
+window.addEventListener('pagehide', () => { flush(); if (pipActive()) try { pipWin.close(); } catch (e) {} });
+window.addEventListener('beforeunload', flush);
+
+/* ====================== старт ====================== */
+slot.appendChild(app);
+render();
+setInterval(tick, 500);
 })();
 </script>
 </body>
