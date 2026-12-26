@@ -577,6 +577,44 @@ function toggleTimer() {
 }
 function goStage(i) { S.session.stage = Math.max(0, Math.min(i, stages().length - 1)); V.menu = false; renderSub(); renderBody(); bodyEl.scrollTop = 0; save(); }
 
+function hasCurrentLessonData() {
+  const p = S.session.profile || {};
+  return !!(p.student || p.grade || p.subject || p.goal || (S.session.notes || '').trim()
+    || elapsed() > 0 || Object.values(S.session.done || {}).some(Boolean)
+    || Object.values(S.session.checks || {}).some(Boolean));
+}
+function saveCurrentToHistory() {
+  if (!hasCurrentLessonData()) { toast('Сначала заполните данные урока или добавьте заметку'); return false; }
+  const old = S.history.find(x => x.id === S.session.historyId);
+  const rec = {
+    id: old ? old.id : uid(), createdAt: old ? old.createdAt : Date.now(), updatedAt: Date.now(),
+    teacher: Object.assign({}, S.teacher), profile: Object.assign({}, S.session.profile),
+    notes: S.session.notes || '', durationMs: elapsed(),
+    stageIndex: S.session.stage || 0,
+    completedSteps: Object.values(S.session.done || {}).filter(Boolean).length,
+    totalSteps: S.data.stages.reduce((n, st) => n + (st.steps || []).length, 0),
+    done: Object.assign({}, S.session.done), checks: Object.assign({}, S.session.checks)
+  };
+  if (old) S.history = S.history.map(x => x.id === old.id ? rec : x);
+  else S.history.push(rec);
+  S.session.historyId = rec.id;
+  save();
+  return true;
+}
+function restoreHistory(id) {
+  const rec = S.history.find(x => x.id === id);
+  if (!rec) return;
+  const base = makeSession();
+  S.session = Object.assign(base, {
+    profile: Object.assign(base.profile, rec.profile || {}),
+    notes: rec.notes || '',
+    done: Object.assign({}, rec.done || {}),
+    checks: Object.assign({}, rec.checks || {}),
+    stage: Math.max(0, Math.min(+rec.stageIndex || 0, Math.max(S.data.stages.length - 1, 0))),
+    tab: 'script', timer: { base: +rec.durationMs || 0, startedAt: null }, historyId: rec.id
+  });
+  V.historyId = null; V.sheet = false; render(); save(); toast('Урок восстановлен');
+}
 app.addEventListener('click', e => {
   const el = e.target.closest('[data-act]'); 
   if (!el) { if (V.menu && !e.target.closest('.menu')) { V.menu = false; renderSub(); } if (V.sheet && e.target === sheetEl) { V.sheet = false; renderSheet(); } return; }
@@ -592,7 +630,26 @@ app.addEventListener('click', e => {
     case 'stage-go': goStage(+d.i); return;
     case 'stage-prev': goStage(curIdx() - 1); return;
     case 'stage-next': goStage(curIdx() + 1); return;
-    case 'finish': { const s = S.session.timer; if (s.startedAt) toggleTimer(); toast('Не забудьте заполнить заметки ✍️'); S.session.tab = 'check'; render(); save(); return; }
+    case 'finish': {
+      if (S.session.timer.startedAt) toggleTimer();
+      const archived = saveCurrentToHistory();
+      S.session.tab = 'history'; V.historyId = null; render(); toast(archived ? 'Урок сохранён в истории' : 'Заполните данные урока в истории');
+      return;
+    }
+    case 'save-history':
+      if (saveCurrentToHistory()) { V.historyId = null; renderBody(); toast('Урок сохранён в истории'); }
+      return;
+    case 'history-open': V.historyId = id; renderBody(); return;
+    case 'history-back': V.historyId = null; renderBody(); return;
+    case 'history-copy': {
+      const r = S.history.find(x => x.id === id);
+      if (r) copy(['Ученик: ' + (r.profile?.student || '—'), 'Класс: ' + (r.profile?.grade || '—'), 'Предмет: ' + (r.profile?.subject || '—'), 'Цель: ' + (r.profile?.goal || '—'), 'Педагог: ' + (r.teacher?.name || '—'), 'Должность: ' + (r.teacher?.position || '—'), 'Длительность: ' + fmt(r.durationMs || 0), '', r.notes || ''].join('\n'));
+      return;
+    }
+    case 'history-delete':
+      if (ask('Удалить эту запись из истории?')) { S.history = S.history.filter(x => x.id !== id); if (V.historyId === id) V.historyId = null; renderBody(); save(); }
+      return;
+    case 'history-restore': restoreHistory(id); return;
     case 'done': S.session.done[id] = !S.session.done[id]; renderBody(); renderSub(); break;
     case 'copy-step': copy(plain(stepOf(st.id, id).text)); return;
     case 'stage-add': { const n = { id: uid(), title: 'Новый этап', min: 5, steps: [] }; stages().splice(curIdx() + 1, 0, n); S.session.stage = curIdx() + 1; render(); break; }
@@ -616,10 +673,16 @@ app.addEventListener('click', e => {
       S.session.notes += line; ta.value = S.session.notes; autosize(ta); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); break;
     }
     case 'copy-notes': copy(S.session.notes); return;
-    case 'clear-notes': if (S.session.notes && ask('Очистить заметки?')) { S.session.notes = ''; renderBody(); } break;
+    case 'clear-notes': if (S.session.notes && ask('Очистить заметки текущего урока?')) { S.session.notes = ''; renderBody(); save(); } break;
     case 'reset-timer': S.session.timer = { base: 0, startedAt: null }; tick(); toast('Таймер сброшен'); break;
     case 'reset-progress': S.session.done = {}; S.session.checks = {}; render(); toast('Отметки сброшены'); break;
-    case 'new-lesson': if (ask('Начать новый урок? Данные ученика, заметки, отметки и таймер будут очищены.')) { const sess = makeSession(); sess.profile.methodist = S.session.profile.methodist; S.session = sess; V.sheet = false; render(); toast('Новый урок'); } break;
+    case 'new-lesson':
+      if (ask('Начать новый урок? Текущий урок будет сохранён в истории, если в нём есть данные.')) {
+        if (hasCurrentLessonData()) saveCurrentToHistory();
+        S.session = makeSession(); S.session.tab = 'script';
+        V.historyId = null; V.sheet = false; render(); save(); toast('Новый урок');
+      }
+      break;
     case 'reset-script': if (ask('Вернуть сценарий, возражения и чек-лист к варианту по умолчанию? Ваши правки будут потеряны.')) { S.data = makeDefault(); S.session.stage = 0; V.sheet = false; render(); toast('Сценарий восстановлен'); } break;
     case 'export': { const d2 = app.ownerDocument, b = new Blob([exportData()], { type: 'application/json' }), u = URL.createObjectURL(b), l = d2.createElement('a'); l.href = u; l.download = 'script-helper.json'; d2.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); return; }
     case 'export-copy': copy(exportData()); return;
@@ -629,11 +692,14 @@ app.addEventListener('click', e => {
   save();
 });
 
+app.addEventListener('change', e => { if (e.target.dataset.in === 'teacher') renderBody(); });
+
 app.addEventListener('input', e => {
   const t = e.target, k = t.dataset.in; if (!k) return;
   const v = t.value, d = t.dataset;
   switch (k) {
     case 'profile': S.session.profile[d.key] = v; renderHeader(); break;
+    case 'teacher': S.teacher[d.key] = v; break;
     case 'notes': S.session.notes = v; break;
     case 'stageTitle': stageById(d.sid).title = v; renderSub(); break;
     case 'stageMin': stageById(d.sid).min = Math.max(0, +v || 0); renderSub(); break;
