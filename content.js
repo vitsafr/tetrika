@@ -1,5 +1,6 @@
 (() => {
   if (window.__scriptHelperInjected) return;
+  const HELPER_URL = 'https://vitsafr.github.io/tetrika/';
   window.__scriptHelperInjected = true;
 
   const host = document.createElement('div');
@@ -27,7 +28,7 @@
 
   async function openHelperPiP() {
     if (!('documentPictureInPicture' in window)) {
-      window.open(chrome.runtime.getURL('script-helper.html?embed=1'), 'script-helper', 'width=440,height=760');
+      window.open(HELPER_URL, 'script-helper', 'width=440,height=760');
       return;
     }
     try {
@@ -38,7 +39,7 @@
       }
       const pip = await window.documentPictureInPicture.requestWindow({ width: 440, height: 760 });
       const frame = pip.document.createElement('iframe');
-      frame.src = chrome.runtime.getURL('script-helper.html?embed=1');
+      frame.src = HELPER_URL;
       frame.title = 'Script Helper';
       frame.allow = 'clipboard-read; clipboard-write';
       frame.style.cssText = 'display:block;position:absolute;inset:0;width:100%;height:100%;border:0;background:#0b0d12';
