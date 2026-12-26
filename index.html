@@ -477,20 +477,56 @@ function renderCheck() {
   }
   return h;
 }
-function renderNotes() {
+function historyDate(ts) {
+  if (!ts) return 'Дата не указана';
+  try { return new Date(ts).toLocaleString('ru-RU', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }); }
+  catch (e) { return 'Дата не указана'; }
+}
+function renderHistory() {
   const p = S.session.profile;
-  const f = (k, l, ph) => `<div><label>${l}</label><input data-in="profile" data-key="${k}" value="${esc(p[k])}" placeholder="${ph}"></div>`;
+  if (V.historyId) {
+    const r = S.history.find(x => x.id === V.historyId);
+    if (!r) { V.historyId = null; return '<button class="btn gh" data-act="history-back">' + ic('left') + ' К истории</button><div class="empty">Запись не найдена.</div>'; }
+    const rp = r.profile || {}, rt = r.teacher || {};
+    const fields = [
+      ['Ученик', rp.student], ['Класс', rp.grade], ['Предмет', rp.subject],
+      ['Цель', rp.goal], ['Педагог', rt.name], ['Должность', rt.position],
+      ['Длительность', fmt(r.durationMs || 0)]
+    ].filter(x => x[1]);
+    return '<div class="history-detail"><button class="btn gh" data-act="history-back">' + ic('left') + ' К истории</button>'
+      + '<div class="stage-head" style="margin-top:12px"><h2>' + esc((rp.student || 'Урок без имени')) + '</h2><div class="meta">' + historyDate(r.createdAt) + ' · ' + fmt(r.durationMs || 0) + '</div></div>'
+      + '<div class="group"><h4>Данные занятия</h4>' + fields.map(x => '<div class="detail-row"><b>' + esc(x[0]) + ':</b> ' + esc(x[1]) + '</div>').join('') + '</div>'
+      + '<div class="group"><h4>Заметки и итоги</h4><div class="detail-value">' + esc(r.notes || 'Заметок нет.') + '</div></div>'
+      + '<div class="group"><h4>Прогресс</h4><div class="detail-row">Выполнено шагов сценария: ' + (+r.completedSteps || 0) + ' из ' + (+r.totalSteps || 0) + '</div></div>'
+      + '<div class="btns"><button class="btn pr" data-act="history-restore" data-id="' + esc(r.id) + '">Восстановить урок</button><button class="btn" data-act="history-copy" data-id="' + esc(r.id) + '">' + ic('copy') + ' Копировать</button><button class="btn dg" data-act="history-delete" data-id="' + esc(r.id) + '">' + ic('trash') + ' Удалить</button></div></div>';
+  }
+
+  const f = (k, l, ph) => '<div><label>' + l + '</label><input data-in="profile" data-key="' + k + '" value="' + esc(p[k] || '') + '" placeholder="' + ph + '"></div>';
   const tags = [['🎯', 'Цель'], ['⚠️', 'Трудности'], ['👪', 'Родитель'], ['📅', 'Срок / экзамен'], ['💬', 'Возражение'], ['✅', 'Договорённость']];
-  return `<div class="group"><h4>Данные урока</h4><div class="form">
-      ${f('student', 'Имя ученика', 'Например, Аня')}
-      <div class="two" style="grid-template-columns:90px 1fr">${f('grade', 'Класс', '7')}${f('subject', 'Предмет', 'Математика')}</div>
-      ${f('methodist', 'Методист', 'Ваше имя')}
-      ${f('goal', 'Цель клиента', 'Подтянуть оценки к концу четверти')}</div>
-      <div style="font-size:11px;color:var(--mu);margin-top:8px">Эти данные подставляются в текст сценария вместо {имя}, {класс}, {предмет}, {методист}, {цель}.</div></div>
-    <div class="group"><h4>Заметки по ходу урока</h4>
-      <div class="chips" style="margin-top:0">${tags.map(([e, t]) => `<button class="chip" data-act="tag" data-e="${e}" data-t="${esc(t)}">${e} ${t}</button>`).join('')}</div>
-      <textarea class="auto" id="notesTa" data-in="notes" style="min-height:140px" placeholder="Заметки с отметкой времени урока…">${esc(S.session.notes)}</textarea>
-      <div class="btns"><button class="btn" data-act="copy-notes">${ic('copy')} Копировать</button><button class="btn gh" data-act="clear-notes">${ic('trash')} Очистить</button></div></div>`;
+  const records = [...S.history].sort((a, b) => (+b.createdAt || 0) - (+a.createdAt || 0));
+  let h = '<div class="group"><h4>Данные текущего урока</h4><div class="form">'
+    + f('student', 'Имя ученика', 'Например, Аня')
+    + '<div class="two" style="grid-template-columns:90px 1fr">' + f('grade', 'Класс', '7') + f('subject', 'Предмет', 'Математика') + '</div>'
+    + f('goal', 'Цель клиента', 'Подтянуть оценки к концу четверти')
+    + '</div><div class="teacher-help">Эти поля используются в сценарии вместо {имя}, {класс}, {предмет} и {цель}.</div></div>';
+  h += '<div class="group"><h4>Заметки по ходу урока</h4><div class="chips" style="margin-top:0">'
+    + tags.map(x => '<button class="chip" data-act="tag" data-e="' + x[0] + '" data-t="' + esc(x[1]) + '">' + x[0] + ' ' + x[1] + '</button>').join('')
+    + '</div><textarea class="auto" id="notesTa" data-in="notes" style="min-height:120px" placeholder="Заметки с отметкой времени урока…">' + esc(S.session.notes || '') + '</textarea>'
+    + '<div class="btns"><button class="btn" data-act="copy-notes">' + ic('copy') + ' Копировать</button><button class="btn gh" data-act="clear-notes">' + ic('trash') + ' Очистить заметки</button><button class="btn pr" data-act="save-history">' + ic('plus') + ' Сохранить в историю</button></div></div>';
+  h += '<div class="group"><h4>История уроков · ' + records.length + '</h4>'
+    + '<div class="btns" style="margin-top:0;margin-bottom:10px"><button class="btn gh" data-act="new-lesson">' + ic('plus') + ' Новый урок</button></div>';
+  if (!records.length) h += '<div class="history-empty">Сохранённых уроков пока нет. После занятия нажмите «Сохранить в историю» или завершите последний этап сценария.</div>';
+  else h += '<div class="history-list">' + records.map(r => {
+    const rp = r.profile || {};
+    const title = rp.student || 'Урок без имени';
+    const meta = [rp.grade && rp.grade + ' класс', rp.subject, fmt(r.durationMs || 0)].filter(Boolean).join(' · ');
+    const excerpt = (r.notes || '').trim().replace(/\s+/g, ' ');
+    return '<article class="history-item"><div class="hi-top"><div style="flex:1;min-width:0"><div class="hi-title">' + esc(title) + '</div><div class="hi-date">' + historyDate(r.createdAt) + '</div><div class="hi-meta">' + esc(meta || 'Данные не заполнены') + '</div>'
+      + (excerpt ? '<div class="hi-meta">' + esc(excerpt.slice(0, 130)) + (excerpt.length > 130 ? '…' : '') + '</div>' : '') + '</div></div>'
+      + '<div class="hi-actions"><button class="btn sm" data-act="history-open" data-id="' + esc(r.id) + '">Открыть</button><button class="btn sm gh" data-act="history-copy" data-id="' + esc(r.id) + '">' + ic('copy') + '</button><button class="btn sm dg" data-act="history-delete" data-id="' + esc(r.id) + '">' + ic('trash') + '</button></div></article>';
+  }).join('') + '</div>';
+  h += '</div>';
+  return h;
 }
 function renderBody() {
   const keep = bodyEl.scrollTop, t = S.session.tab;
