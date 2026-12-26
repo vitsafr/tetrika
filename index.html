@@ -329,13 +329,13 @@ function vars() {
 }
 function adaptRoleText(t) {
   const role = (S.teacher && S.teacher.position || '').trim();
-  return role ? String(t || '').replace(/\\bметодист школы\\b/gi, role + ' школы') : String(t || '');
+  return role ? String(t || '').replace(/\bметодист школы\b/gi, role + ' школы') : String(t || '');
 }
-const fill = t => esc(adaptRoleText(t)).replace(/\\{([^{}]+)\\}/g, (m, k) => {
+const fill = t => esc(adaptRoleText(t)).replace(/\{([^{}]+)\}/g, (m, k) => {
   const v = vars()[k.trim().toLowerCase()];
   return v ? '<span class="v">' + esc(v) + '</span>' : '<mark>' + k + '</mark>';
 });
-const plain = t => adaptRoleText(t).replace(/\\{([^{}]+)\\}/g, (m, k) => vars()[k.trim().toLowerCase()] || '…');
+const plain = t => adaptRoleText(t).replace(/\{([^{}]+)\}/g, (m, k) => vars()[k.trim().toLowerCase()] || '…');
 function toast(msg) {
   toastEl.textContent = msg; toastEl.classList.add('show');
   clearTimeout(toast.t); toast.t = setTimeout(() => toastEl.classList.remove('show'), 1800);
