@@ -423,7 +423,8 @@ function renderTeacherProfile() {
 function renderScript() {
   const st = curStage(), i = curIdx();
   if (!st) return editBanner() + renderTeacherProfile() + '<div class="empty">Этапов нет.</div><button class="add" data-act="stage-add">' + ic('plus') + ' Добавить этап</button>';
-  let h = editBanner() + renderTeacherProfile();
+  const showTeacherProfile = i === 0 || !S.teacher.name || !S.teacher.position;
+  let h = editBanner() + (showTeacherProfile ? renderTeacherProfile() : '');
   h += `<div class="stage-head"><h2>${esc(st.title)}</h2><div class="meta">${stageStart(i)}–${stageStart(i) + (+st.min || 0)} мин · шагов: ${st.steps.length}</div></div>`;
   if (V.edit) {
     h += `<div class="group"><h4>Этап</h4><div class="two"><div><input data-in="stageTitle" data-sid="${st.id}" value="${esc(st.title)}" placeholder="Название этапа"></div><div><input type="number" min="0" data-in="stageMin" data-sid="${st.id}" value="${st.min}" title="Минут"></div></div>
@@ -497,7 +498,7 @@ function renderHistory() {
       + '<div class="stage-head" style="margin-top:12px"><h2>' + esc((rp.student || 'Урок без имени')) + '</h2><div class="meta">' + historyDate(r.createdAt) + ' · ' + fmt(r.durationMs || 0) + '</div></div>'
       + '<div class="group"><h4>Данные занятия</h4>' + fields.map(x => '<div class="detail-row"><b>' + esc(x[0]) + ':</b> ' + esc(x[1]) + '</div>').join('') + '</div>'
       + '<div class="group"><h4>Заметки и итоги</h4><div class="detail-value">' + esc(r.notes || 'Заметок нет.') + '</div></div>'
-      + '<div class="group"><h4>Прогресс</h4><div class="detail-row">Выполнено шагов сценария: ' + (+r.completedSteps || 0) + ' из ' + (+r.totalSteps || 0) + '</div></div>'
+      + '<div class="group"><h4>Прогресс</h4><div class="detail-row">Выполнено шагов сценария: ' + (+r.completedSteps || 0) + ' из ' + (+r.totalSteps || 0) + '</div><div class="detail-row">Чек-лист: ' + (+r.completedChecklist || 0) + ' из ' + (+r.totalChecklist || 0) + '</div></div>'
       + '<div class="btns"><button class="btn pr" data-act="history-restore" data-id="' + esc(r.id) + '">Восстановить урок</button><button class="btn" data-act="history-copy" data-id="' + esc(r.id) + '">' + ic('copy') + ' Копировать</button><button class="btn dg" data-act="history-delete" data-id="' + esc(r.id) + '">' + ic('trash') + ' Удалить</button></div></div>';
   }
 
@@ -583,6 +584,7 @@ function importData(txt) {
   try {
     const d = JSON.parse(txt);
     if (d && d.app === 'script-helper' && d.version >= 2 && d.data) {
+      if (!ask('Заменить текущий шаблон, профиль педагога, текущий урок и историю данными из JSON?')) return;
       S.data = normalizeScriptData(d.data);
       S.teacher = Object.assign({ name: '', position: '' }, d.teacher || {});
       S.history = Array.isArray(d.history) ? d.history : [];
@@ -627,6 +629,8 @@ function saveCurrentToHistory() {
     stageIndex: S.session.stage || 0,
     completedSteps: Object.values(S.session.done || {}).filter(Boolean).length,
     totalSteps: S.data.stages.reduce((n, st) => n + (st.steps || []).length, 0),
+    completedChecklist: Object.values(S.session.checks || {}).filter(Boolean).length,
+    totalChecklist: S.data.checklist.length,
     done: Object.assign({}, S.session.done), checks: Object.assign({}, S.session.checks)
   };
   if (old) S.history = S.history.map(x => x.id === old.id ? rec : x);
