@@ -329,7 +329,7 @@ function vars() {
 }
 function adaptRoleText(t) {
   const role = (S.teacher && S.teacher.position || '').trim();
-  return role ? String(t || '').replace(/\bметодист школы\b/gi, role + ' школы') : String(t || '');
+  return role ? String(t || '').replace(/методист школы/gi, role + ' школы') : String(t || '');
 }
 const fill = t => esc(adaptRoleText(t)).replace(/\{([^{}]+)\}/g, (m, k) => {
   const v = vars()[k.trim().toLowerCase()];
@@ -561,9 +561,10 @@ function render() { renderHeader(); renderSub(); renderBody(); renderNav(); rend
 /* ====================== действия ====================== */
 function move(arr, i, d) { const j = i + d; if (j < 0 || j >= arr.length) return; [arr[i], arr[j]] = [arr[j], arr[i]]; }
 function exportData() {
+  const sessionBackup = Object.assign({}, S.session, { timer: { base: elapsed(), startedAt: null } });
   return JSON.stringify({
     app: 'script-helper', version: 2, exportedAt: new Date().toISOString(),
-    data: S.data, teacher: S.teacher, history: S.history, session: S.session
+    data: S.data, teacher: S.teacher, history: S.history, session: sessionBackup
   }, null, 2);
 }
 function normalizeScriptData(d) {
