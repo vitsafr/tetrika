@@ -288,11 +288,17 @@ const makeSession = () => ({ profile: { student: '', grade: '', subject: '', met
 let S;
 try { S = JSON.parse(localStorage.getItem(LS_KEY)); } catch (e) { S = null; }
 if (!S || !S.data || !S.session) S = { data: makeDefault(), session: makeSession() };
-S.session = Object.assign(makeSession(), S.session);
+const baseSession = makeSession();
+S.session = Object.assign(baseSession, S.session);
 S.session.profile = Object.assign(makeSession().profile, S.session.profile);
+S.session.timer = Object.assign({ base: 0, startedAt: null }, S.session.timer);
+S.teacher = Object.assign({ name: S.session.profile.methodist || '', position: '' }, S.teacher || {});
+S.history = Array.isArray(S.history) ? S.history : [];
+if (S.session.tab === 'notes') S.session.tab = 'history';
+S.session.historyId = S.session.historyId || null;
 S.data.settings = Object.assign({ warn1: 30, warn2: 45 }, S.data.settings);
 
-const V = { edit: false, menu: false, sheet: false, search: '', cat: 'all' };
+const V = { edit: false, menu: false, sheet: false, search: '', cat: 'all', historyId: null };
 let saveT;
 const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch (e) {} }, 200); };
 const flush = () => { try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch (e) {} };
@@ -313,15 +319,23 @@ const stageStart = i => stages().slice(0, i).reduce((a, s) => a + (+s.min || 0),
 const stageDone = s => s.steps.length > 0 && s.steps.every(x => S.session.done[x.id]);
 
 function vars() {
-  const p = S.session.profile;
-  return { 'имя': p.student, 'ученик': p.student, 'класс': p.grade, 'предмет': p.subject, 'методист': p.methodist, 'цель': p.goal };
+  const p = S.session.profile, teacher = S.teacher || {};
+  const name = teacher.name || p.methodist || '';
+  const position = teacher.position || '';
+  return {
+    'имя': p.student, 'ученик': p.student, 'класс': p.grade, 'предмет': p.subject,
+    'методист': name, 'педагог': name, 'должность': position, 'роль': position, 'цель': p.goal
+  };
 }
-const fill = t => esc(t).replace(/\{([^{}]+)\}/g, (m, k) => {
+function adaptRoleText(t) {
+  const role = (S.teacher && S.teacher.position || '').trim();
+  return role ? String(t || '').replace(/\\bметодист школы\\b/gi, role + ' школы') : String(t || '');
+}
+const fill = t => esc(adaptRoleText(t)).replace(/\\{([^{}]+)\\}/g, (m, k) => {
   const v = vars()[k.trim().toLowerCase()];
-  return v ? `<span class="v">${esc(v)}</span>` : `<mark>${k}</mark>`;
+  return v ? '<span class="v">' + esc(v) + '</span>' : '<mark>' + k + '</mark>';
 });
-const plain = t => String(t || '').replace(/\{([^{}]+)\}/g, (m, k) => vars()[k.trim().toLowerCase()] || '…');
-
+const plain = t => adaptRoleText(t).replace(/\\{([^{}]+)\\}/g, (m, k) => vars()[k.trim().toLowerCase()] || '…');
 function toast(msg) {
   toastEl.textContent = msg; toastEl.classList.add('show');
   clearTimeout(toast.t); toast.t = setTimeout(() => toastEl.classList.remove('show'), 1800);
@@ -369,7 +383,7 @@ function renderHeader() {
   const p = S.session.profile;
   $('whoName').textContent = p.student || 'Новый ученик';
   const sub = [p.grade && p.grade + ' класс', p.subject].filter(Boolean).join(' · ');
-  $('whoSub').textContent = sub || 'Заполните данные во вкладке «Заметки»';
+  $('whoSub').textContent = sub || 'Заполните данные урока во вкладке «История»';
   $('btnEdit').innerHTML = ic('edit'); $('btnEdit').classList.toggle('on', V.edit);
   app.querySelector('[data-act="settings"]').innerHTML = ic('gear');
   const inPip = app.classList.contains('in-pip');
@@ -394,15 +408,22 @@ function renderSub() {
   tick();
 }
 function renderNav() {
-  const tabs = [['script', 'script', 'Сценарий'], ['obj', 'shield', 'Возражения'], ['check', 'list', 'Чек-лист'], ['notes', 'note', 'Заметки']];
+  const tabs = [['script', 'script', 'Сценарий'], ['obj', 'shield', 'Возражения'], ['check', 'list', 'Чек-лист'], ['history', 'note', 'История']];
   navEl.innerHTML = tabs.map(([k, i, l]) => `<button class="${S.session.tab === k ? 'on' : ''}" data-act="tab" data-t="${k}">${ic(i)}<span>${l}</span></button>`).join('');
 }
 const editBanner = () => V.edit ? `<div class="edit-banner">${ic('edit')} Режим редактирования — изменения сохраняются автоматически</div>` : '';
 
+function renderTeacherProfile() {
+  const t = S.teacher || {};
+  return '<div class="group teacher-card"><h4>Профиль педагога</h4><div class="two">'
+    + '<div><label>Имя педагога</label><input data-in="teacher" data-key="name" value="' + esc(t.name || '') + '" placeholder="Например, Анна"></div>'
+    + '<div><label>Должность</label><input data-in="teacher" data-key="position" value="' + esc(t.position || '') + '" placeholder="Например, педагог-консультант"></div>'
+    + '</div><div class="teacher-help">Имя подставляется вместо {методист} и {педагог}. Должность используется вместо формулировки «методист школы» и доступна как {должность} или {роль}.</div></div>';
+}
 function renderScript() {
   const st = curStage(), i = curIdx();
-  if (!st) return `${editBanner()}<div class="empty">Этапов нет.</div><button class="add" data-act="stage-add">${ic('plus')} Добавить этап</button>`;
-  let h = editBanner();
+  if (!st) return editBanner() + renderTeacherProfile() + '<div class="empty">Этапов нет.</div><button class="add" data-act="stage-add">' + ic('plus') + ' Добавить этап</button>';
+  let h = editBanner() + renderTeacherProfile();
   h += `<div class="stage-head"><h2>${esc(st.title)}</h2><div class="meta">${stageStart(i)}–${stageStart(i) + (+st.min || 0)} мин · шагов: ${st.steps.length}</div></div>`;
   if (V.edit) {
     h += `<div class="group"><h4>Этап</h4><div class="two"><div><input data-in="stageTitle" data-sid="${st.id}" value="${esc(st.title)}" placeholder="Название этапа"></div><div><input type="number" min="0" data-in="stageMin" data-sid="${st.id}" value="${st.min}" title="Минут"></div></div>
@@ -473,7 +494,7 @@ function renderNotes() {
 }
 function renderBody() {
   const keep = bodyEl.scrollTop, t = S.session.tab;
-  bodyEl.innerHTML = t === 'script' ? renderScript() : t === 'obj' ? renderObj() : t === 'check' ? renderCheck() : renderNotes();
+  bodyEl.innerHTML = t === 'script' ? renderScript() : t === 'obj' ? renderObj() : t === 'check' ? renderCheck() : renderHistory();
   bodyEl.querySelectorAll('textarea.auto').forEach(autosize);
   bodyEl.scrollTop = keep;
 }
