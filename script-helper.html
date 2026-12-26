@@ -68,7 +68,8 @@ function openEdit(id=null){editing=id;let s=data.steps.find(x=>x.id===id)||{head
 function addBlock(image=false){data.steps.push({id:'b'+Date.now(),heading:image?'Новый блок с изображением':'Новый текстовый блок',text:'',image:''});save();render();openEdit(data.steps[data.steps.length-1].id)}
 function exportJson(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='script-helper.json';a.click();URL.revokeObjectURL(a.href);toast('JSON экспортирован')}
 function close(id){$(id).classList.remove('open')}
-if(new URLSearchParams(location.search).get('embed')==='1')document.body.classList.add('embedded-mode');\nload();render();
+if(new URLSearchParams(location.search).get('embed')==='1')document.body.classList.add('embedded-mode');
+load();render();
 $('saveProfile').onclick=()=>{data.profile={name:$('userName').value.trim(),role:$('userRole').value.trim()};data.title=$('scriptName').value.trim()||'Сценарий';save();render();toast('Профиль сохранён')};
 $('scriptName').onchange=()=>{data.title=$('scriptName').value;save();render()};
 $('addBtn').onclick=$('addText').onclick=()=>addBlock(false);$('addImage').onclick=()=>addBlock(true);
