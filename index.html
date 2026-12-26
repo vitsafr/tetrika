@@ -548,7 +548,7 @@ function renderSheet() {
       <button class="btn" data-act="reset-timer">${ic('reset')} Сбросить таймер</button>
       <button class="btn" data-act="reset-progress">${ic('check')} Сбросить отметки</button>
       <button class="btn pr" data-act="new-lesson">${ic('plus')} Новый урок</button></div>
-    <div class="set" style="margin-top:8px"><div class="l">Сценарий (JSON)<small>Этапы, возражения, чек-лист. Без данных ученика.</small></div></div>
+    <div class="set" style="margin-top:8px"><div class="l">Полная резервная копия (JSON)<small>Шаблон, профиль педагога, текущий урок и история. Файл может содержать персональные данные учеников.</small></div></div>
     <div class="btns" style="margin-top:0">
       <button class="btn" data-act="export">${ic('download')} Скачать</button>
       <button class="btn" data-act="export-copy">${ic('copy')} Копировать</button>
@@ -560,15 +560,48 @@ function render() { renderHeader(); renderSub(); renderBody(); renderNav(); rend
 
 /* ====================== действия ====================== */
 function move(arr, i, d) { const j = i + d; if (j < 0 || j >= arr.length) return; [arr[i], arr[j]] = [arr[j], arr[i]]; }
-function exportData() { const { stages, objections, checklist, settings } = S.data; return JSON.stringify({ app: 'script-helper', version: 1, stages, objections, checklist, settings }, null, 2); }
+function exportData() {
+  return JSON.stringify({
+    app: 'script-helper', version: 2, exportedAt: new Date().toISOString(),
+    data: S.data, teacher: S.teacher, history: S.history, session: S.session
+  }, null, 2);
+}
+function normalizeScriptData(d) {
+  if (!d || !Array.isArray(d.stages)) throw new Error('В JSON не найден массив этапов');
+  return {
+    stages: d.stages.map(st => ({
+      id: st.id || uid(), title: st.title || '', min: Math.max(0, +st.min || 0),
+      steps: (st.steps || []).map(x => ({ id: x.id || uid(), title: x.title || '', text: x.text || '', tip: x.tip || '' }))
+    })),
+    objections: (d.objections || []).map(o => ({ id: o.id || uid(), cat: o.cat || '', q: o.q || '', a: o.a || '' })),
+    checklist: (d.checklist || []).map(c => ({ id: c.id || uid(), text: c.text || '' })),
+    settings: Object.assign({ warn1: 30, warn2: 45 }, d.settings)
+  };
+}
 function importData(txt) {
   try {
     const d = JSON.parse(txt);
-    if (!Array.isArray(d.stages)) throw 0;
-    d.stages.forEach(s => { s.id = s.id || uid(); s.steps = (s.steps || []).map(x => ({ id: x.id || uid(), title: x.title || '', text: x.text || '', tip: x.tip || '' })); s.min = +s.min || 0; });
-    S.data = { stages: d.stages, objections: (d.objections || []).map(o => ({ id: o.id || uid(), cat: o.cat || '', q: o.q || '', a: o.a || '' })), checklist: (d.checklist || []).map(c => ({ id: c.id || uid(), text: c.text || '' })), settings: Object.assign({ warn1: 30, warn2: 45 }, d.settings) };
-    S.session.stage = 0; V.sheet = false; render(); save(); toast('Сценарий импортирован');
-  } catch (e) { toast('Неверный формат JSON'); }
+    if (d && d.app === 'script-helper' && d.version >= 2 && d.data) {
+      S.data = normalizeScriptData(d.data);
+      S.teacher = Object.assign({ name: '', position: '' }, d.teacher || {});
+      S.history = Array.isArray(d.history) ? d.history : [];
+      const base = makeSession();
+      S.session = Object.assign(base, d.session || {});
+      S.session.profile = Object.assign(makeSession().profile, S.session.profile || {});
+      S.session.timer = Object.assign({ base: 0, startedAt: null }, S.session.timer || {});
+      S.session.stage = Math.max(0, Math.min(+S.session.stage || 0, Math.max(S.data.stages.length - 1, 0)));
+      if (S.session.tab === 'notes') S.session.tab = 'history';
+      S.session.historyId = S.session.historyId || null;
+    } else if (d && Array.isArray(d.stages)) {
+      // Совместимость с прежним JSON только для шаблона сценария.
+      S.data = normalizeScriptData(d);
+      S.session.stage = 0;
+    } else {
+      throw new Error('Неизвестный формат');
+    }
+    V.historyId = null; V.sheet = false; V.menu = false;
+    render(); flush(); toast('Данные импортированы');
+  } catch (e) { toast('Не удалось импортировать JSON: ' + (e.message || 'неверный формат')); }
 }
 function toggleTimer() {
   const t = S.session.timer;
@@ -684,7 +717,7 @@ app.addEventListener('click', e => {
       }
       break;
     case 'reset-script': if (ask('Вернуть сценарий, возражения и чек-лист к варианту по умолчанию? Ваши правки будут потеряны.')) { S.data = makeDefault(); S.session.stage = 0; V.sheet = false; render(); toast('Сценарий восстановлен'); } break;
-    case 'export': { const d2 = app.ownerDocument, b = new Blob([exportData()], { type: 'application/json' }), u = URL.createObjectURL(b), l = d2.createElement('a'); l.href = u; l.download = 'script-helper.json'; d2.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); return; }
+    case 'export': { const d2 = app.ownerDocument, b = new Blob([exportData()], { type: 'application/json' }), u = URL.createObjectURL(b), l = d2.createElement('a'); l.href = u; l.download = 'script-helper-backup.json'; d2.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); return; }
     case 'export-copy': copy(exportData()); return;
     case 'import': { const d2 = app.ownerDocument, inp = d2.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json'; inp.onchange = () => { const f = inp.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => importData(r.result); r.readAsText(f); }; inp.click(); return; }
     case 'import-clip': win().navigator.clipboard.readText().then(importData).catch(() => toast('Нет доступа к буферу обмена')); return;
