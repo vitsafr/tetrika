@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Script Helper — помощник по речёвке</title>
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:dark;--bg:#0b0d12;--panel:#131720;--panel2:#191f2b;--line:#262d3a;--text:#edf1f8;--muted:#8d98aa;--accent:#8b9cff;--accent2:#a9b5ff;--green:#73d8b0;--danger:#ff8b9c;--radius:16px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#1a2032 0,transparent 42%),var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:#202635;color:var(--text);border-radius:10px;padding:9px 13px;transition:.15s}button:hover{border-color:#6575b8;background:#283147}button.primary{background:var(--accent);border-color:var(--accent);color:#101321;font-weight:650}button.ghost{background:transparent}button.danger{color:var(--danger)}input,textarea,select{width:100%;background:#0e121a;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:10px 12px;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--accent)}textarea{resize:vertical;min-height:100px}label{display:block;color:var(--muted);font-size:12px;margin:0 0 6px}.wrap{max-width:1180px;margin:auto;padding:26px 22px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:12px}.brand img{width:38px;height:38px;object-fit:contain}.brand h1{font-size:20px;margin:0;letter-spacing:-.4px}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap}.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:18px}.panel{background:rgba(19,23,32,.92);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}.side{padding:18px;align-self:start;position:sticky;top:16px}.section-title{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:0 0 12px}.profile{display:grid;gap:12px}.divider{height:1px;background:var(--line);margin:18px 0}.script-head{padding:20px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center}.script-head h2{margin:0;font-size:17px}.script-head small{color:var(--muted)}.script-tools{display:flex;gap:8px;align-items:center}.content{padding:18px}.search{margin-bottom:14px}.steps{display:grid;gap:12px}.step{border:1px solid var(--line);background:#111620;border-radius:14px;padding:16px;display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px}.step-num{width:28px;height:28px;border-radius:9px;background:#283149;color:var(--accent2);display:grid;place-items:center;font-weight:700}.step-body{min-width:0}.step-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:9px}.step-meta input{max-width:250px;padding:7px 9px;font-weight:650}.tag{font-size:11px;color:#b8c2ff;background:#262c45;padding:3px 8px;border-radius:99px}.step-text{white-space:pre-wrap;font-size:15px;line-height:1.75;cursor:pointer}.step-text:focus{outline:1px solid var(--accent);border-radius:8px;padding:6px}.step-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.step-actions button{font-size:12px;padding:6px 9px}.step-image{max-width:220px;max-height:160px;object-fit:contain;display:block;margin-top:12px;border:1px solid var(--line);border-radius:10px;cursor:zoom-in}.empty{text-align:center;padding:42px 18px;color:var(--muted)}.footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;color:var(--muted);font-size:12px}.modal{position:fixed;inset:0;background:#05070bcc;display:none;align-items:center;justify-content:center;padding:22px;z-index:100}.modal.open{display:flex}.modal-box{width:min(720px,100%);max-height:90vh;overflow:auto;background:#151a24;border:1px solid #343d50;border-radius:18px;padding:20px;box-shadow:0 25px 80px #0009}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.modal-head h3{margin:0}.form-grid{display:grid;gap:12px}.image-modal img{max-width:100%;max-height:75vh;object-fit:contain;resize:both}.image-modal .modal-box{width:min(900px,95vw);resize:both;overflow:auto}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#293248;border:1px solid #45516a;padding:10px 16px;border-radius:12px;z-index:200;display:none}.toast.show{display:block}.mini{position:fixed;right:18px;bottom:18px;z-index:90;width:54px;height:54px;border-radius:17px;box-shadow:0 8px 30px #0008;background:var(--accent);color:#111523;font-size:22px;display:grid;place-items:center}.mini-mode .wrap{max-width:760px;padding:14px}.mini-mode .side{display:none}.mini-mode .layout{grid-template-columns:1fr}.mini-mode .top{margin-bottom:12px}.mini-mode .top .actions button:not(#miniBtn){display:none}.mini-mode .script-head{padding:14px}.mini-mode .content{padding:12px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.side{position:static}.top{align-items:flex-start;flex-direction:column}.script-head{align-items:flex-start;flex-direction:column}.step{padding:12px}.wrap{padding:16px 12px 50px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="brand"><img src="./icon.svg" alt="Script Helper" onerror="this.style.display='none'"><div><h1>Script Helper</h1><p>Твой интерактивный помощник по сценарию</p></div></div>
+<div class="actions"><button id="importBtn">Импорт JSON</button><button id="exportBtn">Экспорт JSON</button><button id="miniBtn">↗ Мини-режим</button><button class="primary" id="addBtn">＋ Новый блок</button></div>
+</header>
+<div class="layout">
+<aside class="panel side">
+<h3 class="section-title">Профиль пользователя</h3>
+<div class="profile">
+<div><label for="userName">Как к тебе обращаться</label><input id="userName" placeholder="Например, Виталий"></div>
+<div><label for="userRole">Роль / специализация</label><input id="userRole" placeholder="Методист вводного урока"></div>
+<div><label for="scriptName">Название сценария</label><input id="scriptName" placeholder="Название скрипта"></div>
+<button class="primary" id="saveProfile">Сохранить профиль</button>
+</div>
+<div class="divider"></div>
+<h3 class="section-title">Работа со сценарием</h3>
+<div class="profile">
+<button id="addText">＋ Текстовый блок</button>
+<button id="addImage">＋ Блок с изображением</button>
+<button id="resetBtn" class="danger ghost">Сбросить демо-сценарий</button>
+<p style="color:var(--muted);font-size:12px;margin:0">Изменения сохраняются в браузере автоматически. JSON можно переносить на другой компьютер.</p>
+</div>
+</aside>
+<main class="panel">
+<div class="script-head"><div><h2 id="hello">Сценарий</h2><small id="roleLabel">Редактируй блоки под свою задачу</small></div><div class="script-tools"><span class="tag" id="count">0 блоков</span></div></div>
+<div class="content"><input class="search" id="search" placeholder="Поиск по сценарию…"><div class="steps" id="steps"></div><div class="footer"><span>Script Helper · локальное хранение</span><span id="saveStatus">Автосохранение включено</span></div></div>
+</main>
+</div>
+</div>
+<button class="mini" id="floatingBtn" title="Открыть помощника">✦</button>
+<div class="modal" id="editModal"><div class="modal-box"><div class="modal-head"><h3 id="editTitle">Редактирование блока</h3><button data-close="editModal">✕</button></div><div class="form-grid"><div><label>Заголовок / этап</label><input id="editHeading"></div><div><label>Текст сценария</label><textarea id="editText" rows="8"></textarea></div><div><label>Изображение (URL или выбрать файл)</label><input id="editImageUrl" placeholder="https://…"><input type="file" id="editImageFile" accept="image/*" style="margin-top:8px"></div><div class="actions"><button class="primary" id="saveBlock">Сохранить блок</button><button data-close="editModal">Отмена</button></div></div></div></div>
+<div class="modal" id="importModal"><div class="modal-box"><div class="modal-head"><h3>Импорт сценария JSON</h3><button data-close="importModal">✕</button></div><label>Вставь JSON или выбери файл</label><textarea id="jsonInput" rows="12" placeholder='{"title":"Мой сценарий","steps":[…]}'></textarea><input type="file" id="jsonFile" accept=".json,application/json" style="margin-top:10px"><div class="actions" style="margin-top:12px"><button class="primary" id="applyImport">Загрузить сценарий</button><button data-close="importModal">Отмена</button></div></div></div>
+<div class="modal image-modal" id="imageModal"><div class="modal-box"><div class="modal-head"><h3>Просмотр изображения</h3><div class="actions"><button id="copyImage">Копировать изображение</button><button data-close="imageModal">✕</button></div></div><img id="bigImage" alt="Изображение блока"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+(()=> {
+const $=id=>document.getElementById(id);
+const key='script-helper-v1';
+let data={version:1,profile:{name:'',role:''},title:'Демо-сценарий',steps:[
+{id:'s1',heading:'1. Приветствие',text:'Здравствуйте! Меня зовут [Имя], я ваш специалист. Удобно сейчас поговорить пару минут?\n\n[Подсказка: улыбнуться, говорить спокойно и доброжелательно.]',image:''},
+{id:'s2',heading:'2. Выяснение запроса',text:'Расскажите, пожалуйста, что сейчас для вас наиболее важно и какого результата хотелось бы достичь?\n\n[Слушаем, не перебиваем. Уточняем запрос.]',image:''},
+{id:'s3',heading:'3. Презентация решения',text:'Исходя из вашей задачи, предлагаю рассмотреть такой вариант…\n\n[Подставить нужный продукт или услугу. Объяснить пользу через запрос клиента.]',image:''},
+{id:'s4',heading:'4. Работа с возражением',text:'Понимаю вас. Давайте уточним: вас больше смущает стоимость, сроки или пока не совсем понятно, какую пользу это даст?\n\n[Не спорить с клиентом. Выяснить причину и ответить по существу.]',image:''},
+{id:'s5',heading:'5. Завершение',text:'Давайте зафиксируем следующий шаг: … Спасибо за ваше время! Если появятся вопросы, я на связи.',image:''}
+]};
+let editing=null;
+function save(){localStorage.setItem(key,JSON.stringify(data));$('saveStatus').textContent='Сохранено '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});}
+function load(){try{const x=JSON.parse(localStorage.getItem(key));if(x&&Array.isArray(x.steps))data=x}catch{}}
+function escapeHtml(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function render(){ $('userName').value=data.profile?.name||'';$('userRole').value=data.profile?.role||'';$('scriptName').value=data.title||'';$('hello').textContent=(data.profile?.name?data.profile.name+', ':'')+(data.title||'Сценарий');$('roleLabel').textContent=data.profile?.role||'Редактируй блоки под свою задачу';let q=$('search').value.toLowerCase();let filtered=data.steps.filter(s=>(s.heading+' '+s.text).toLowerCase().includes(q));$('count').textContent=data.steps.length+' блок'+(data.steps.length===1?'':data.steps.length<5?'а':'ов');$('steps').innerHTML=filtered.length?filtered.map(s=>'<article class="step"><div class="step-num">'+(data.steps.indexOf(s)+1)+'</div><div class="step-body"><div class="step-meta"><input aria-label="Заголовок блока" value="'+escapeHtml(s.heading)+'" data-heading="'+s.id+'"><span class="tag">'+(s.image?'Изображение':'Текст')+'</span></div><div class="step-text" tabindex="0" data-text="'+s.id+'">'+escapeHtml(s.text)+'</div>'+(s.image?'<img class="step-image" src="'+escapeHtml(s.image)+'" alt="Иллюстрация к блоку" data-view="'+s.id+'" onerror="this.style.display=\'none\'">':'')+'<div class="step-actions"><button data-edit="'+s.id+'">✎ Редактировать</button><button data-copy="'+s.id+'">Копировать текст</button><button data-up="'+s.id+'">↑</button><button data-down="'+s.id+'">↓</button><button class="danger" data-delete="'+s.id+'">Удалить</button></div></div></article>').join(''):'<div class="empty">Ничего не найдено. Добавь блок или измени запрос.</div>';}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2100)}
+function openEdit(id=null){editing=id;let s=data.steps.find(x=>x.id===id)||{heading:'Новый блок',text:'',image:''};$('editHeading').value=s.heading;$('editText').value=s.text;$('editImageUrl').value=s.image?.startsWith('data:')?'':s.image;$('editImageFile').value='';$('editTitle').textContent=id?'Редактирование блока':'Новый блок';$('editModal').classList.add('open')}
+function addBlock(image=false){data.steps.push({id:'b'+Date.now(),heading:image?'Новый блок с изображением':'Новый текстовый блок',text:'',image:''});save();render();openEdit(data.steps[data.steps.length-1].id)}
+function exportJson(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='script-helper.json';a.click();URL.revokeObjectURL(a.href);toast('JSON экспортирован')}
+function close(id){$(id).classList.remove('open')}
+load();render();
+$('saveProfile').onclick=()=>{data.profile={name:$('userName').value.trim(),role:$('userRole').value.trim()};data.title=$('scriptName').value.trim()||'Сценарий';save();render();toast('Профиль сохранён')};
+$('scriptName').onchange=()=>{data.title=$('scriptName').value;save();render()};
+$('addBtn').onclick=$('addText').onclick=()=>addBlock(false);$('addImage').onclick=()=>addBlock(true);
+$('exportBtn').onclick=exportJson;$('importBtn').onclick=()=>{$('importModal').classList.add('open')};$('search').oninput=render;
+$('applyImport').onclick=()=>{try{let x=JSON.parse($('jsonInput').value);if(!Array.isArray(x.steps))throw Error('В JSON должен быть массив steps');data={version:1,profile:x.profile||data.profile,title:x.title||'Импортированный сценарий',steps:x.steps.map((s,i)=>({id:s.id||'i'+i,heading:s.heading||s.title||'Блок '+(i+1),text:s.text||s.content||'',image:s.image||''}))};save();render();close('importModal');toast('Сценарий загружен')}catch(e){toast('Ошибка JSON: '+e.message)}};
+$('jsonFile').onchange=async e=>{let f=e.target.files[0];if(f)$('jsonInput').value=await f.text()};
+$('resetBtn').onclick=()=>{if(confirm('Вернуть демо-сценарий? Текущие блоки будут заменены.')){localStorage.removeItem(key);data.steps=[];data.title='Новый сценарий';save();render();toast('Сценарий очищен')}};
+$('saveBlock').onclick=async()=>{let s=data.steps.find(x=>x.id===editing);if(!s){s={id:'b'+Date.now(),heading:'',text:'',image:''};data.steps.push(s)}s.heading=$('editHeading').value.trim()||'Без названия';s.text=$('editText').value;s.image=$('editImageUrl').value.trim();let f=$('editImageFile').files[0];if(f){if(f.size>2*1024*1024){toast('Изображение больше 2 МБ — используй URL или сожми файл');return} s.image=await new Promise((res,rej)=>{let r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)})}save();render();close('editModal');toast('Блок сохранён')};
+document.addEventListener('click',async e=>{let t=e.target;if(t.dataset.close)close(t.dataset.close);if(t.dataset.edit)openEdit(t.dataset.edit);if(t.dataset.delete){if(confirm('Удалить блок?')){data.steps=data.steps.filter(s=>s.id!==t.dataset.delete);save();render()}}if(t.dataset.copy){let s=data.steps.find(s=>s.id===t.dataset.copy);try{await navigator.clipboard.writeText(s.text);toast('Текст скопирован')}catch{toast('Не удалось скопировать — выдели текст вручную')}}if(t.dataset.up||t.dataset.down){let id=t.dataset.up||t.dataset.down,i=data.steps.findIndex(s=>s.id===id),j=i+(t.dataset.up?-1:1);if(j>=0&&j<data.steps.length){[data.steps[i],data.steps[j]]=[data.steps[j],data.steps[i]];save();render()}}if(t.dataset.view){let s=data.steps.find(s=>s.id===t.dataset.view);$('bigImage').src=s.image;$('imageModal').classList.add('open')}});
+document.addEventListener('change',e=>{if(e.target.dataset.heading){let s=data.steps.find(s=>s.id===e.target.dataset.heading);if(s){s.heading=e.target.value;save();render()}}});
+$('copyImage').onclick=async()=>{try{let r=await fetch($('bigImage').src),b=await r.blob();if(!b.type.startsWith('image/'))throw Error();await navigator.clipboard.write([new ClipboardItem({[b.type]:b})]);toast('Изображение скопировано')}catch{toast('Браузер не разрешил копирование. Сохрани изображение или открой в новой вкладке.')}};
+$('miniBtn').onclick=()=>{document.body.classList.toggle('mini-mode');$('miniBtn').textContent=document.body.classList.contains('mini-mode')?'↙ Полный режим':'↗ Мини-режим'};
+$('floatingBtn').onclick=()=>{document.body.classList.toggle('mini-mode');window.scrollTo({top:0,behavior:'smooth'})};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();save();toast('Сохранено')}});
+})();
+</script>
+</body>
+</html>
