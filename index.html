@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Script Helper — помощник методиста</title>
+<title>Script Helper — помощник педагога</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237d5cff'/%3E%3Cstop offset='1' stop-color='%235636e0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M32 12l5 15 15 5-15 5-5 15-5-15-15-5 15-5z' fill='white'/%3E%3C/svg%3E">
 <style id="sh-style">
 /* ---------- страница ---------- */
@@ -156,7 +156,7 @@ body{font:14px/1.5 Inter,-apple-system,"Segoe UI",Roboto,system-ui,sans-serif;co
 .btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .toast{position:absolute;left:50%;bottom:70px;transform:translate(-50%,10px);background:#1b1633;color:#fff;padding:8px 14px;border-radius:12px;font-size:12px;font-weight:600;opacity:0;pointer-events:none;transition:.2s;z-index:50;max-width:90%;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-.teacher-card{padding:10px 12px}.teacher-card h4{margin-bottom:8px}
+.teacher-card{padding:10px 12px}.teacher-card h4{margin-bottom:8px}.teacher-card .two{grid-template-columns:1fr 1fr}
 .teacher-card .teacher-help{font-size:11px;color:var(--mu);margin-top:7px;line-height:1.45}
 .history-list{display:grid;gap:8px}
 .history-item{border:1px solid var(--bd);border-radius:14px;padding:11px 12px;background:#fff}
@@ -550,9 +550,9 @@ function renderSheet() {
       <button class="btn pr" data-act="new-lesson">${ic('plus')} Новый урок</button></div>
     <div class="set" style="margin-top:8px"><div class="l">Полная резервная копия (JSON)<small>Шаблон, профиль педагога, текущий урок и история. Файл может содержать персональные данные учеников.</small></div></div>
     <div class="btns" style="margin-top:0">
-      <button class="btn" data-act="export">${ic('download')} Скачать</button>
+      <button class="btn" data-act="export">${ic('download')} Скачать JSON</button>
       <button class="btn" data-act="export-copy">${ic('copy')} Копировать</button>
-      <button class="btn" data-act="import">${ic('upload')} Из файла</button>
+      <button class="btn" data-act="import">${ic('upload')} Импорт JSON</button>
       <button class="btn" data-act="import-clip">${ic('upload')} Из буфера</button>
       <button class="btn dg" data-act="reset-script">${ic('reset')} Сценарий по умолчанию</button></div></div>`;
 }
