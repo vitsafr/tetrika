@@ -515,7 +515,7 @@ function renderHistory() {
     + '</div><textarea class="auto" id="notesTa" data-in="notes" style="min-height:120px" placeholder="Заметки с отметкой времени урока…">' + esc(S.session.notes || '') + '</textarea>'
     + '<div class="btns"><button class="btn" data-act="copy-notes">' + ic('copy') + ' Копировать</button><button class="btn gh" data-act="clear-notes">' + ic('trash') + ' Очистить заметки</button><button class="btn pr" data-act="save-history">' + ic('plus') + ' Сохранить в историю</button></div></div>';
   h += '<div class="group"><h4>История уроков · ' + records.length + '</h4>'
-    + '<div class="btns" style="margin-top:0;margin-bottom:10px"><button class="btn gh" data-act="new-lesson">' + ic('plus') + ' Новый урок</button></div>';
+    + '<div class="btns" style="margin-top:0;margin-bottom:10px"><button class="btn gh" data-act="new-lesson">' + ic('plus') + ' Новый урок</button><button class="btn" data-act="export">' + ic('download') + ' Экспорт JSON</button><button class="btn" data-act="import">' + ic('upload') + ' Импорт JSON</button></div>';
   if (!records.length) h += '<div class="history-empty">Сохранённых уроков пока нет. После занятия нажмите «Сохранить в историю» или завершите последний этап сценария.</div>';
   else h += '<div class="history-list">' + records.map(r => {
     const rp = r.profile || {};
