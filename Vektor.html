@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101611">
+  <meta name="description" content="Vektor — универсальный конструктор рабочих сценариев.">
+  <title>Vektor — конструктор сценариев</title>
+  <style data-vektor-styles>
+:root{color-scheme:dark;--bg:#0e120f;--surface:#141a16;--surface-2:#1a221c;--surface-3:#202a23;--line:#28332b;--text:#edf3ee;--muted:#8d9b91;--subtle:#68766d;--accent:#38d878;--accent-2:#1fae5c;--danger:#ff6868;--warning:#e7b65a;--shadow:0 18px 55px rgba(0,0,0,.24);--radius:16px;--font-scale:1;--sidebar:244px}
+[data-theme="light"]{color-scheme:light;--bg:#f4f7f4;--surface:#fff;--surface-2:#f6f9f6;--surface-3:#edf2ed;--line:#dce5dc;--text:#18211b;--muted:#66736a;--subtle:#8b978e;--accent:#159e50;--accent-2:#087d3c;--danger:#d94343;--warning:#a97719;--shadow:0 18px 55px rgba(20,40,25,.08)}
+*{box-sizing:border-box}html{font-size:calc(16px * var(--font-scale))}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.45}button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.42;cursor:not-allowed}.app-shell{min-height:100vh}.sidebar{width:var(--sidebar);position:fixed;inset:0 auto 0 0;z-index:20;background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:26px 15px 16px}.brand{display:flex;align-items:center;gap:8px;color:var(--text);font-weight:780;font-size:25px;letter-spacing:-1.4px;text-decoration:none;padding:0 12px 36px}.brand-mark{width:32px;height:26px;overflow:visible}.brand-mark path{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.side-caption{font-size:9px;color:var(--subtle);letter-spacing:1.45px;font-weight:800;padding:0 12px 12px}.main-nav{display:grid;gap:5px}.nav-item{height:44px;display:flex;align-items:center;gap:12px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:var(--muted);text-align:left;font-size:13px;font-weight:590;transition:.18s}.nav-item:hover{background:var(--surface-2);color:var(--text)}.nav-item.active{background:color-mix(in srgb,var(--accent) 12%,var(--surface));color:var(--accent)}.nav-item.locked{opacity:.36}.nav-icon{font-size:17px;width:18px;text-align:center}.sidebar-spacer{flex:1}.settings-nav{margin-bottom:16px}.sidebar-foot{border-top:1px solid var(--line);padding:16px 10px 0;display:flex;align-items:center;gap:8px;color:var(--subtle);font-size:10px}.status-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px color-mix(in srgb,var(--accent) 60%,transparent)}.version{margin-left:auto;color:var(--subtle)}.main-area{margin-left:var(--sidebar);min-height:100vh}.topbar{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 42px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 90%,transparent);position:sticky;top:0;z-index:10;backdrop-filter:blur(16px)}.breadcrumbs{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted)}.breadcrumbs strong{font-weight:650;color:var(--text)}.crumb-sep{color:var(--subtle)}.top-actions{display:flex;align-items:center;gap:13px}.save-indicator{font-size:10px;color:var(--subtle);margin-right:8px}.icon-button,.mobile-menu{width:36px;height:36px;border:1px solid var(--line);background:var(--surface);border-radius:10px;color:var(--muted);font-size:18px}.button{border:1px solid var(--line);border-radius:10px;padding:10px 15px;color:var(--text);background:var(--surface-2);font-size:12px;font-weight:650;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.16s}.button:hover{transform:translateY(-1px);border-color:var(--subtle)}.button-primary{background:var(--accent);border-color:var(--accent);color:#082012}.button-primary:hover{background:var(--accent-2);border-color:var(--accent-2);color:white}.button-quiet{background:transparent}.button-danger{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 30%,var(--line));background:transparent}.button-small{padding:7px 10px;font-size:10px;border-radius:8px}.page-content{max-width:1180px;margin:0 auto;padding:42px 44px 70px}.mobile-menu{display:none}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:1.7px;color:var(--accent);font-weight:800;margin-bottom:9px}.page-title{font-size:30px;line-height:1.18;letter-spacing:-1px;margin:0 0 9px;font-weight:730}.page-subtitle{margin:0;color:var(--muted);font-size:13px;max-width:680px}.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:30px}.head-actions{display:flex;gap:9px;flex-wrap:wrap}.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.panel-pad{padding:22px}.panel-title{font-size:14px;font-weight:700;margin:0 0 5px}.panel-desc{font-size:11px;color:var(--muted);margin:0 0 20px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.field{display:grid;gap:7px}.field label,.field-label{font-size:11px;color:var(--muted);font-weight:600}.required{color:var(--danger);margin-left:3px}.input,.textarea,.select{width:100%;border:1px solid var(--line);background:var(--surface-2);border-radius:9px;padding:11px 12px;color:var(--text);font-size:12px;outline:none;transition:.15s}.input:focus,.textarea:focus,.select:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 11%,transparent)}.input::placeholder,.textarea::placeholder{color:var(--subtle)}.textarea{min-height:90px;resize:vertical}.field-help{font-size:10px;color:var(--subtle)}.profile-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(270px,.8fr);gap:18px;align-items:start}.profile-card{padding:24px}.profile-actions{margin-top:20px;display:flex;justify-content:flex-end}.welcome-card{padding:25px;min-height:100%;background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 14%,var(--surface)),var(--surface) 65%)}.welcome-mark{width:42px;height:34px;margin-bottom:22px}.welcome-mark path{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.welcome-card h3{margin:0 0 8px;font-size:17px}.welcome-card p{color:var(--muted);font-size:11px;margin:0;line-height:1.7}.stat-row{display:flex;gap:20px;margin-top:27px}.stat strong{display:block;font-size:22px;letter-spacing:-.7px}.stat span{font-size:10px;color:var(--muted)}.notice{border:1px solid color-mix(in srgb,var(--warning) 35%,var(--line));background:color-mix(in srgb,var(--warning) 8%,var(--surface));padding:12px 14px;border-radius:10px;color:var(--muted);font-size:11px;margin-bottom:20px}.notice strong{color:var(--text)}.empty-state{border:1px dashed var(--line);border-radius:14px;padding:38px 20px;text-align:center;color:var(--muted)}.empty-icon{font-size:25px;color:var(--accent);margin-bottom:12px}.empty-state h3{margin:0 0 6px;font-size:14px;color:var(--text)}.empty-state p{margin:0 auto 16px;max-width:400px;font-size:11px}.section-bar{display:flex;justify-content:space-between;align-items:center;margin:24px 0 12px}.section-bar h3{font-size:13px;margin:0}.section-bar small{color:var(--muted);font-size:10px}.block-list{display:grid;gap:12px}.script-block{border:1px solid var(--line);background:var(--surface);border-radius:14px;overflow:hidden}.block-head{display:flex;align-items:center;gap:11px;padding:13px 15px;border-bottom:1px solid var(--line);background:var(--surface-2)}.drag-handle{color:var(--subtle);font-size:13px}.block-title-input{background:transparent;border:0;outline:0;color:var(--text);font-size:13px;font-weight:680;flex:1;min-width:0}.block-meta{font-size:9px;color:var(--subtle);white-space:nowrap}.block-controls{display:flex;gap:4px}.tiny-button{border:0;background:transparent;color:var(--muted);border-radius:7px;width:28px;height:28px;font-size:13px}.tiny-button:hover{background:var(--surface-3);color:var(--text)}.tiny-button.danger:hover{color:var(--danger)}.block-body{padding:14px 16px;display:grid;gap:9px}.content-row{display:flex;align-items:flex-start;gap:10px;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:var(--surface-2)}.content-type{font-size:9px;color:var(--accent);font-weight:800;letter-spacing:.5px;min-width:66px;padding-top:3px}.content-preview{font-size:11px;white-space:pre-wrap;overflow-wrap:anywhere;flex:1;color:var(--muted)}.content-tools{display:flex;gap:2px}.add-content-row{display:flex;gap:7px;flex-wrap:wrap;padding-top:2px}.text-link{color:var(--accent);background:none;border:0;font-size:10px;padding:5px 0}.text-link:hover{text-decoration:underline}.field-list{display:grid;gap:8px}.global-field-row{display:grid;grid-template-columns:minmax(130px,1fr) minmax(110px,.65fr) minmax(130px,1fr) auto;gap:8px;align-items:center}.global-field-row .input,.global-field-row .select{padding:8px 9px;font-size:10px}.divider{height:1px;background:var(--line);margin:19px 0}.check-list{display:grid;gap:8px}.check-row{display:flex;align-items:center;gap:10px;padding:12px 13px;border:1px solid var(--line);background:var(--surface);border-radius:10px}.check-row input[type=checkbox]{accent-color:var(--accent);width:15px;height:15px}.check-text{flex:1;font-size:12px}.check-done .check-text{text-decoration:line-through;color:var(--subtle)}.check-links{font-size:9px;color:var(--subtle)}.progress-wrap{height:6px;border-radius:100px;background:var(--surface-3);overflow:hidden}.progress-fill{height:100%;background:var(--accent);border-radius:100px;transition:width .2s}.progress-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin-bottom:8px}.objection-list{display:grid;gap:10px}.objection-card{border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}.objection-summary{padding:14px 16px;display:flex;align-items:center;gap:12px;cursor:pointer}.objection-category{font-size:9px;color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--surface));border-radius:6px;padding:4px 7px}.objection-title{font-size:12px;font-weight:650;flex:1}.objection-answer{border-top:1px solid var(--line);padding:14px 16px;color:var(--muted);font-size:11px;white-space:pre-wrap}.history-list{display:grid;gap:9px}.history-row{display:grid;grid-template-columns:1.1fr 1fr 1fr auto;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--line);background:var(--surface);border-radius:10px}.history-main strong{font-size:12px;display:block}.history-main span,.history-cell{font-size:10px;color:var(--muted)}.tag{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:100px;padding:4px 8px;font-size:9px;color:var(--muted)}.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.setting-tile{padding:19px}.setting-tile h3{font-size:13px;margin:0 0 5px}.setting-tile p{font-size:10px;color:var(--muted);margin:0 0 14px}.setting-actions{display:flex;gap:8px;flex-wrap:wrap}.range-row{display:flex;align-items:center;gap:12px}.range-row input{accent-color:var(--accent);flex:1}.session-layout{display:grid;grid-template-columns:minmax(0,1fr) 275px;gap:18px;align-items:start}.session-main{padding:24px}.session-progress{margin-bottom:22px}.session-kicker{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:10px;margin-bottom:12px}.session-kicker .tag{color:var(--accent)}.session-title{font-size:23px;letter-spacing:-.6px;margin:0 0 21px}.session-item{margin:17px 0}.session-item.heading{font-size:17px;font-weight:720}.session-item.text{color:var(--muted);font-size:13px;white-space:pre-wrap}.session-item.hint{padding:12px 14px;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--surface));color:var(--muted);font-size:12px;border-radius:0 9px 9px 0;white-space:pre-wrap}.session-image{max-width:100%;max-height:300px;border:1px solid var(--line);border-radius:10px;cursor:zoom-in}.session-nav{display:flex;justify-content:space-between;gap:10px;margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}.session-side{padding:18px}.session-side h4{font-size:11px;margin:0 0 14px}.session-side .field{margin-bottom:12px}.session-note{margin-top:16px}.runtime-field{margin:12px 0}.runtime-field label{display:block;font-size:10px;color:var(--muted);margin-bottom:6px}.runtime-field .input,.runtime-field .textarea{background:var(--bg)}.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:100;display:grid;place-items:center;padding:20px;backdrop-filter:blur(5px)}.modal{width:min(560px,100%);max-height:90vh;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 25px 80px rgba(0,0,0,.45)}.modal-head{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}.modal-head h3{font-size:14px;margin:0}.modal-body{padding:20px;display:grid;gap:14px}.modal-foot{display:flex;justify-content:flex-end;gap:8px;padding:0 20px 20px}.modal-x{border:0;background:none;color:var(--muted);font-size:20px}.image-stage{display:grid;place-items:center;min-height:260px;background:#080b09;border-radius:10px;overflow:hidden}.image-stage img{max-width:100%;max-height:65vh;object-fit:contain;transform-origin:center;transition:transform .12s}.muted{color:var(--muted)}.small{font-size:10px}.hidden{display:none!important}.pip-root{height:100%;padding:12px;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif}.pip-root .pip-header{display:flex;align-items:center;justify-content:space-between;padding:3px 3px 12px;border-bottom:1px solid var(--line);margin-bottom:12px}.pip-brand{font-weight:800;letter-spacing:-.5px}.pip-brand b{color:var(--accent)}.pip-content{height:calc(100% - 65px);overflow:auto;padding-bottom:58px}.pip-bottom{position:fixed;bottom:0;left:0;right:0;height:54px;background:var(--surface);border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center}.pip-bottom button{border:0;background:none;color:var(--muted);font-size:17px;flex:1;height:100%}.pip-bottom button.active{color:var(--accent)}.pip-circle-wrap{height:100%;display:grid;place-items:center}.pip-circle{width:72px;height:72px;border:0;border-radius:50%;background:var(--accent);color:#06200f;font-size:25px;box-shadow:0 0 35px color-mix(in srgb,var(--accent) 30%,transparent)}.pip-card{padding:13px;border:1px solid var(--line);background:var(--surface);border-radius:11px;margin-bottom:9px}.pip-card h3{font-size:14px;margin:0 0 10px}.pip-card p{font-size:11px;color:var(--muted);white-space:pre-wrap}.pip-button-row{display:flex;gap:8px;margin-top:13px}.pip-button-row .button{flex:1}.pip-root .input,.pip-root .textarea{font-size:11px;padding:9px}.pip-root .check-row{padding:9px}.pip-root .check-text{font-size:11px}.pip-root .objection-answer{font-size:10px}.pip-root .session-item.text{font-size:12px}.pip-root .session-item.heading{font-size:15px}.pip-root .session-item.hint{font-size:11px}.pip-root .session-title{font-size:19px}.pip-root .runtime-field label{font-size:9px}.pip-root .pip-mini-progress{height:4px;background:var(--surface-3);border-radius:99px;margin:10px 0}.pip-root .pip-mini-progress span{display:block;height:100%;background:var(--accent);border-radius:99px}.pip-root .button{padding:8px 10px;font-size:10px}
+@media(max-width:980px){.page-content{padding:32px 26px}.topbar{padding:0 26px}.profile-layout{grid-template-columns:1fr}.welcome-card{min-height:auto}.session-layout{grid-template-columns:1fr}.session-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.session-side h4{grid-column:1/-1}.session-side .field{margin:0}}
+@media(max-width:720px){:root{--sidebar:0px}.sidebar{width:250px;transform:translateX(-100%);transition:transform .2s;box-shadow:var(--shadow)}.sidebar.open{transform:translateX(0)}.main-area{margin-left:0}.topbar{height:62px;padding:0 16px}.mobile-menu{display:block}.breadcrumbs{margin-right:auto;margin-left:10px}.save-indicator{display:none}.top-actions{gap:7px}.top-actions .button{padding:9px 11px}.page-content{padding:27px 16px 54px}.page-head{display:block}.head-actions{margin-top:17px}.page-title{font-size:26px}.form-grid,.settings-grid{grid-template-columns:1fr}.global-field-row{grid-template-columns:1fr 1fr}.global-field-row>*:nth-child(3){grid-column:1/2}.history-row{grid-template-columns:1fr auto}.history-cell:nth-child(2),.history-cell:nth-child(3){display:none}.session-side{grid-template-columns:1fr}.block-head{gap:7px;padding:11px}.block-meta{display:none}.block-title-input{font-size:12px}.content-type{min-width:54px}.profile-actions{justify-content:stretch}.profile-actions .button{width:100%}}
+
+.global-field-name{font-size:11px;min-width:0;overflow-wrap:anywhere}.global-field-key{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:10px;color:var(--accent);overflow-wrap:anywhere}.image-preview-row{display:flex;align-items:center;gap:10px}.image-preview-row img{width:54px;height:42px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+
+  </style>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#intro" aria-label="Vektor — главная">
+        <svg class="brand-mark" viewBox="0 0 42 32" aria-hidden="true"><path d="M2 25 10 8l8 13 7-8 4 5L39 3"/><path d="m30 3 9-1-2 9"/></svg>
+        <span>ektor</span>
+      </a>
+      <div class="side-caption">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+      <nav class="main-nav" id="main-nav">
+        <button class="nav-item active" data-view="intro"><span class="nav-icon">◫</span>Вводные</button>
+        <button class="nav-item" data-view="script"><span class="nav-icon">▤</span>Скрипт</button>
+        <button class="nav-item" data-view="checklist"><span class="nav-icon">☑</span>Чек-лист</button>
+        <button class="nav-item" data-view="objections"><span class="nav-icon">◉</span>Возражения</button>
+        <button class="nav-item" data-view="history"><span class="nav-icon">◷</span>История</button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <button class="nav-item settings-nav" data-view="settings"><span class="nav-icon">⚙</span>Настройки</button>
+      <div class="sidebar-foot"><span class="status-dot"></span><span>Локальное хранение</span><span class="version">v0.1</span></div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Открыть меню">☰</button>
+        <div class="breadcrumbs"><span>Vektor</span><span class="crumb-sep">/</span><strong id="current-section">Вводные</strong></div>
+        <div class="top-actions">
+          <span class="save-indicator" id="save-indicator">Все изменения сохранены</span>
+          <button class="icon-button" id="theme-toggle" title="Переключить тему" aria-label="Переключить тему">☼</button>
+          <button class="button button-primary" id="start-pip">↗ <span>Старт</span></button>
+        </div>
+      </header>
+      <section class="page-content" id="page-content" aria-live="polite"></section>
+    </main>
+  </div>
+  <div id="modal-root"></div>
+  <input id="import-file" type="file" accept="application/json,.json" hidden>
+  <script>
+'use strict';
+
+const APP_VERSION = '0.1.0';
+const DB_NAME = 'vektor-local';
+const DB_STORE = 'documents';
+const DB_KEY = 'app-state';
+
+const uid = (prefix = 'id') => `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
+const clone = (value) => JSON.parse(JSON.stringify(value));
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+const escapeHtml = (value = '') => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+const attr = escapeHtml;
+const formatDate = (value) => {
+  if (!value) return '—';
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? '—' : new Intl.DateTimeFormat('ru-RU', { dateStyle: 'medium', timeStyle: 'short' }).format(date);
+};
+const formatDay = (value) => {
+  if (!value) return '—';
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? '—' : new Intl.DateTimeFormat('ru-RU', { dateStyle: 'medium' }).format(date);
+};
+
+function initialState() {
+  return {
+    schemaVersion: 1,
+    appVersion: APP_VERSION,
+    settings: { theme: 'dark', fontScale: 1, density: 'comfortable' },
+    profile: { name: '', position: '' },
+    template: {
+      id: uid('template'), name: 'Основной сценарий',
+      fields: [],
+      blocks: []
+    },
+    checklist: [],
+    objections: [],
+    activeSession: null,
+    history: [],
+    media: []
+  };
+}
+
+let state = initialState();
+let currentView = 'intro';
+let pipWindow = null;
+let pipView = 'script';
+let pipCollapsed = false;
+let saveTimer = null;
+let dbPromise = null;
+let lastSaveError = '';
+
+function openDatabase() {
+  if (!('indexedDB' in window)) return Promise.resolve(null);
+  if (dbPromise) return dbPromise;
+  dbPromise = new Promise((resolve) => {
+    try {
+      const request = indexedDB.open(DB_NAME, 1);
+      request.onupgradeneeded = () => {
+        const db = request.result;
+        if (!db.objectStoreNames.contains(DB_STORE)) db.createObjectStore(DB_STORE);
+      };
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => resolve(null);
+    } catch (error) {
+      console.warn('IndexedDB is unavailable in this context', error);
+      resolve(null);
+    }
+  });
+  return dbPromise;
+}
+
+async function readSavedState() {
+  const db = await openDatabase();
+  if (db) {
+    try {
+      const saved = await new Promise((resolve, reject) => {
+        const tx = db.transaction(DB_STORE, 'readonly');
+        const request = tx.objectStore(DB_STORE).get(DB_KEY);
+        request.onsuccess = () => resolve(request.result || null);
+        request.onerror = () => reject(request.error);
+      });
+      if (saved && isValidState(saved)) return mergeState(saved);
+    } catch (error) { console.warn('IndexedDB read failed', error); }
+  }
+  try {
+    const raw = localStorage.getItem(DB_KEY);
+    if (raw) {
+      const saved = JSON.parse(raw);
+      if (isValidState(saved)) return mergeState(saved);
+    }
+  } catch (error) { console.warn('Local storage read failed', error); }
+  return initialState();
+}
+
+function isValidState(data) {
+  return !!data && typeof data === 'object' && data.schemaVersion === 1 &&
+    data.profile && data.template && Array.isArray(data.template.blocks) &&
+    Array.isArray(data.template.fields) && Array.isArray(data.history) && Array.isArray(data.media);
+}
+
+function mergeState(saved) {
+  const fresh = initialState();
+  return {
+    ...fresh, ...saved,
+    settings: { ...fresh.settings, ...(saved.settings || {}) },
+    profile: { ...fresh.profile, ...(saved.profile || {}) },
+    template: { ...fresh.template, ...(saved.template || {}) },
+    checklist: Array.isArray(saved.checklist) ? saved.checklist : [],
+    objections: Array.isArray(saved.objections) ? saved.objections : [],
+    history: Array.isArray(saved.history) ? saved.history : [],
+    media: Array.isArray(saved.media) ? saved.media : []
+  };
+}
+
+function scheduleSave(updatePip = true) {
+  const indicator = $('#save-indicator');
+  if (indicator) indicator.textContent = 'Сохранение…';
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveNow, 180);
+  if (updatePip) renderPip();
+}
+
+async function saveNow() {
+  clearTimeout(saveTimer);
+  state.appVersion = APP_VERSION;
+  const snapshot = clone(state);
+  const db = await openDatabase();
+  if (db) {
+    try {
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(DB_STORE, 'readwrite');
+        tx.objectStore(DB_STORE).put(snapshot, DB_KEY);
+        tx.oncomplete = resolve;
+        tx.onerror = () => reject(tx.error);
+        tx.onabort = () => reject(tx.error);
+      });
+      lastSaveError = '';
+      const indicator = $('#save-indicator');
+      if (indicator) indicator.textContent = 'Все изменения сохранены';
+      return;
+    } catch (error) {
+      console.error('IndexedDB save failed', error);
+      lastSaveError = 'Не удалось сохранить данные в IndexedDB.';
+    }
+  }
+  try {
+    localStorage.setItem(DB_KEY, JSON.stringify(snapshot));
+    lastSaveError = '';
+    const indicator = $('#save-indicator');
+    if (indicator) indicator.textContent = 'Все изменения сохранены';
+  } catch (error) {
+    console.error('Local storage save failed', error);
+    lastSaveError = 'Хранилище браузера переполнено. Экспортируйте резервную копию.';
+    const indicator = $('#save-indicator');
+    if (indicator) indicator.textContent = 'Ошибка сохранения';
+  }
+  renderPip();
+}
+
+function profileReady() {
+  return Boolean(state.profile.name.trim() && state.profile.position.trim());
+}
+
+function getBlock(id) { return state.template.blocks.find((block) => block.id === id); }
+function getField(id) { return state.template.fields.find((field) => field.id === id); }
+function currentSession() { return state.activeSession; }
+function currentBlock() {
+  const session = currentSession();
+  if (!session) return null;
+  return state.template.blocks[session.currentBlockIndex] || null;
+}
+function checklistDoneCount() {
+  if (!state.activeSession) return 0;
+  return state.checklist.filter((item) => state.activeSession.checklistState?.[item.id]).length;
+}
+function isUnlocked(view) { return view === 'intro' || view === 'settings' || profileReady(); }
+
+function applySettings() {
+  document.documentElement.dataset.theme = state.settings.theme === 'light' ? 'light' : 'dark';
+  document.documentElement.style.setProperty('--font-scale', String(state.settings.fontScale || 1));
+}
+
+function pageHead(eyebrow, title, subtitle, actions = '') {
+  return `<div class="page-head"><div><div class="eyebrow">${escapeHtml(eyebrow)}</div><h1 class="page-title">${escapeHtml(title)}</h1><p class="page-subtitle">${escapeHtml(subtitle)}</p></div>${actions ? `<div class="head-actions">${actions}</div>` : ''}</div>`;
+}
+
+function renderIntro() {
+  const sessions = state.history.length;
+  const blocks = state.template.blocks.length;
+  return `${pageHead('ПЕРСОНАЛЬНЫЙ ПРОФИЛЬ', 'Вводные', 'Заполните данные сотрудника. Они будут доступны как переменные во всех сценариях.')}
+    ${!profileReady() ? '<div class="notice"><strong>Начните с профиля.</strong> Остальные рабочие разделы откроются после заполнения имени и должности.</div>' : '<div class="notice"><strong>Профиль готов.</strong> Данные сохраняются только в этом браузере и могут быть изменены в любой момент.</div>'}
+    <div class="profile-layout">
+      <form class="panel profile-card" id="profile-form">
+        <h2 class="panel-title">Данные сотрудника</h2><p class="panel-desc">Профиль отделён от данных клиента текущего прохождения.</p>
+        <div class="form-grid">
+          <div class="field"><label for="profile-name">Имя сотрудника<span class="required">*</span></label><input class="input" id="profile-name" name="name" required maxlength="80" placeholder="Например, Анна" value="${attr(state.profile.name)}"></div>
+          <div class="field"><label for="profile-position">Должность<span class="required">*</span></label><input class="input" id="profile-position" name="position" required maxlength="100" placeholder="Например, менеджер по продажам" value="${attr(state.profile.position)}"></div>
+        </div>
+        <div class="profile-actions"><button class="button button-primary" type="submit">Сохранить профиль</button></div>
+      </form>
+      <div class="panel welcome-card">
+        <svg class="welcome-mark" viewBox="0 0 42 32" aria-hidden="true"><path d="M2 25 10 8l8 13 7-8 4 5L39 3"/><path d="m30 3 9-1-2 9"/></svg>
+        <h3>Работайте по своему сценарию</h3><p>Vektor — универсальная рабочая среда. Создавайте блоки, добавляйте поля и подсказки, собирайте чек-листы и сохраняйте результаты прохождений.</p>
+        <div class="stat-row"><div class="stat"><strong>${blocks}</strong><span>блоков сценария</span></div><div class="stat"><strong>${sessions}</strong><span>прохождений</span></div></div>
+      </div>
+    </div>`;
+}
+
+function renderFieldRow(field) {
+  return `<div class="global-field-row" data-field-row="${attr(field.id)}">
+    <div class="global-field-name"><strong>${escapeHtml(field.name)}</strong></div>
+    <div class="global-field-key">{${escapeHtml(field.key)}}</div>
+    <select class="select" aria-label="Тип поля" data-field-prop="type" data-id="${attr(field.id)}">${['text','textarea','number','date'].map((type) => `<option value="${type}" ${field.type === type ? 'selected' : ''}>${({text:'Короткий текст',textarea:'Длинный текст',number:'Число',date:'Дата'})[type]}</option>`).join('')}</select>
+    <div style="display:flex;gap:4px;align-items:center"><label class="small muted" title="Обязательное поле"><input type="checkbox" data-field-prop="required" data-id="${attr(field.id)}" ${field.required ? 'checked' : ''}> *</label><button class="tiny-button" data-action="edit-field" data-id="${attr(field.id)}" title="Изменить название или ключ">✎</button><button class="tiny-button danger" data-action="delete-field" data-id="${attr(field.id)}" title="Удалить поле">×</button></div>
+  </div>`;
+}
+
+function renderItem(item) {
+  const labels = { text: 'ТЕКСТ', heading: 'ЗАГОЛОВОК', hint: 'ПОДСКАЗКА', field: 'ПОЛЕ', image: 'ИЗОБРАЖЕНИЕ', divider: 'РАЗДЕЛИТЕЛЬ', checkbox: 'ФЛАЖОК', link: 'ССЫЛКА' };
+  let preview = item.text || '';
+  if (item.type === 'field') {
+    const field = getField(item.fieldId);
+    preview = field ? `${field.name} · {${field.key}}${field.required ? ' · обязательное' : ''}` : 'Поле не найдено';
+  } else if (item.type === 'image') {
+    const media = state.media.find((m) => m.id === item.mediaId);
+    preview = media ? media.name : 'Файл не найден';
+  } else if (item.type === 'link') preview = `${item.text || 'Ссылка'} — ${item.url || ''}`;
+  else if (item.type === 'divider') preview = 'Горизонтальный разделитель';
+  else if (item.type === 'checkbox') preview = item.text || 'Контрольный пункт';
+  const previewHtml = item.type === 'image' && state.media.some((m) => m.id === item.mediaId) ? `<div class="content-preview image-preview-row"><img src="${attr(state.media.find((m) => m.id === item.mediaId).dataUrl)}" alt=""><span>${escapeHtml(preview)}</span></div>` : `<div class="content-preview">${escapeHtml(preview).slice(0, 260)}</div>`;
+  return `<div class="content-row"><span class="content-type">${labels[item.type] || 'ЭЛЕМЕНТ'}</span>${previewHtml}<div class="content-tools"><button class="tiny-button" data-action="edit-item" data-id="${attr(item.id)}" data-block="${attr(findItemBlock(item.id))}" title="Редактировать">✎</button><button class="tiny-button danger" data-action="delete-item" data-id="${attr(item.id)}" data-block="${attr(findItemBlock(item.id))}" title="Удалить">×</button></div></div>`;
+}
+
+function findItemBlock(itemId) {
+  return state.template.blocks.find((block) => block.items.some((item) => item.id === itemId))?.id || '';
+}
+
+function renderScript() {
+  const actions = `<button class="button button-quiet" data-action="add-field">＋ Поле</button><button class="button" data-action="add-block">＋ Блок</button><button class="button button-primary" data-action="begin-session">▶ Провести</button>`;
+  const fieldPanel = `<div class="panel panel-pad"><div class="section-bar" style="margin:0 0 14px"><div><h3>Глобальные поля</h3><small>Одно поле можно использовать в нескольких блоках. Переменная: {ключ_поля}</small></div><button class="button button-small" data-action="add-field">＋ Добавить</button></div>
+    ${state.template.fields.length ? `<div class="field-list">${state.template.fields.map(renderFieldRow).join('')}</div>` : '<div class="small muted">Пока нет полей. Добавьте, например, имя клиента или цель обращения.</div>'}</div>`;
+  const blocks = state.template.blocks.map((block, index) => `<article class="script-block" data-block-card="${attr(block.id)}">
+    <div class="block-head"><span class="drag-handle">⠿</span><input class="block-title-input" data-block-title="${attr(block.id)}" value="${attr(block.title)}" aria-label="Название блока"><span class="block-meta">${block.items.length} элем.</span><div class="block-controls"><button class="tiny-button" data-action="move-block" data-id="${attr(block.id)}" data-direction="up" ${index === 0 ? 'disabled' : ''} title="Переместить вверх">↑</button><button class="tiny-button" data-action="move-block" data-id="${attr(block.id)}" data-direction="down" ${index === state.template.blocks.length - 1 ? 'disabled' : ''} title="Переместить вниз">↓</button><button class="tiny-button danger" data-action="delete-block" data-id="${attr(block.id)}" title="Удалить блок">×</button></div></div>
+    <div class="block-body">${block.items.length ? block.items.map(renderItem).join('') : '<div class="small muted">В блоке пока нет элементов.</div>'}
+      <div class="add-content-row"><button class="text-link" data-action="add-item" data-id="${attr(block.id)}">＋ Добавить элемент</button><button class="text-link" data-action="add-image" data-id="${attr(block.id)}">＋ Изображение</button></div>
+    </div></article>`).join('');
+  return `${pageHead('КОНСТРУКТОР', state.template.name || 'Скрипт', 'Соберите последовательность блоков из универсальных элементов. Порядок блоков определяет ход прохождения.', actions)}
+    ${fieldPanel}<div class="section-bar"><h3>Блоки сценария</h3><small>${state.template.blocks.length} ${plural(state.template.blocks.length, 'блок', 'блока', 'блоков')}</small></div>
+    <div class="block-list">${blocks || '<div class="empty-state"><h3>Сценарий пока пуст</h3><p>Добавьте первый блок, чтобы начать собирать сценарий.</p><button class="button button-primary" data-action="add-block">Добавить блок</button></div>'}</div>`;
+}
+
+function plural(count, one, few, many) {
+  const mod10 = count % 10, mod100 = count % 100;
+  if (mod10 === 1 && mod100 !== 11) return one;
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return few;
+  return many;
+}
+
+function renderChecklist() {
+  const active = state.activeSession;
+  const done = checklistDoneCount();
+  const pct = state.checklist.length ? Math.round(done / state.checklist.length * 100) : 0;
+  const rows = state.checklist.map((item) => {
+    const checked = Boolean(active?.checklistState?.[item.id]);
+    const links = (item.blockIds || []).map((id) => getBlock(id)?.title).filter(Boolean);
+    return `<div class="check-row ${checked ? 'check-done' : ''}"><input type="checkbox" data-action="toggle-check" data-id="${attr(item.id)}" ${checked ? 'checked' : ''} aria-label="Отметить выполненным"><span class="check-text">${escapeHtml(item.text)}</span><span class="check-links">${links.length ? escapeHtml(links.join(' · ')) : 'Без привязки'}</span><button class="tiny-button" data-action="edit-check" data-id="${attr(item.id)}" title="Изменить">✎</button><button class="tiny-button danger" data-action="delete-check" data-id="${attr(item.id)}" title="Удалить">×</button></div>`;
+  }).join('');
+  return `${pageHead('КОНТРОЛЬ ВЫПОЛНЕНИЯ', 'Чек-лист', 'Создавайте контрольные пункты и связывайте их с блоками сценария.', `<button class="button button-primary" data-action="add-check">＋ Добавить пункт</button>`)}
+    ${active ? `<div class="panel panel-pad" style="margin-bottom:18px"><div class="progress-meta"><span>Прогресс текущего прохождения</span><strong>${done} / ${state.checklist.length}</strong></div><div class="progress-wrap"><div class="progress-fill" style="width:${pct}%"></div></div></div>` : '<div class="notice">Отметки выполнения относятся к активному прохождению. Запустите сценарий, чтобы вести рабочий чек-лист.</div>'}
+    ${state.checklist.length ? `<div class="check-list">${rows}</div>` : '<div class="empty-state"><div class="empty-icon">☑</div><h3>Чек-лист пуст</h3><p>Добавьте пункты, которые нужно контролировать во время прохождения сценария.</p><button class="button button-primary" data-action="add-check">Добавить пункт</button></div>'}`;
+}
+
+function renderObjections() {
+  const cards = state.objections.map((item) => `<details class="objection-card"><summary class="objection-summary"><span class="objection-category">${escapeHtml(item.category || 'Общее')}</span><span class="objection-title">${escapeHtml(item.title)}</span><span class="muted">⌄</span></summary><div class="objection-answer">${escapeHtml(item.answer || '')}${item.details ? `\n\n${escapeHtml(item.details)}` : ''}<div style="display:flex;gap:8px;margin-top:12px"><button class="button button-small" data-action="edit-objection" data-id="${attr(item.id)}">Изменить</button><button class="button button-small button-danger" data-action="delete-objection" data-id="${attr(item.id)}">Удалить</button></div></div></details>`).join('');
+  return `${pageHead('БАЗА ЗНАНИЙ', 'Возражения', 'Создавайте собственный справочник ответов. Он доступен в основном интерфейсе и в PiP.', `<button class="button button-primary" data-action="add-objection">＋ Добавить возражение</button>`)}
+    <div class="field" style="max-width:380px;margin-bottom:16px"><input class="input" id="objection-search" placeholder="Поиск по возражениям и ответам…"></div>
+    <div class="objection-list" id="objection-list">${cards || '<div class="empty-state"><div class="empty-icon">◉</div><h3>Справочник пока пуст</h3><p>Добавьте первое возражение и подготовьте ответ.</p><button class="button button-primary" data-action="add-objection">Добавить запись</button></div>'}</div>`;
+}
+
+function renderHistory() {
+  const records = [...state.history].sort((a, b) => new Date(b.completedAt) - new Date(a.completedAt));
+  const rows = records.map((record) => `<div class="history-row"><div class="history-main"><strong>${escapeHtml(record.clientName || 'Без имени')}</strong><span>${escapeHtml(record.clientId || 'ID не указан')}</span></div><div class="history-cell">${formatDate(record.completedAt)}</div><div class="history-cell">${escapeHtml(record.profile?.name || '—')} · ${escapeHtml(record.profile?.position || '')}</div><div style="display:flex;gap:6px"><button class="button button-small" data-action="view-history" data-id="${attr(record.id)}">Открыть</button><button class="tiny-button danger" data-action="delete-history" data-id="${attr(record.id)}" title="Удалить запись">×</button></div></div>`).join('');
+  return `${pageHead('АРХИВ ПРОХОЖДЕНИЙ', 'История', 'Завершённые прохождения сохраняются как неизменяемые записи со снимком сценария.', `<button class="button" data-action="export-data">↓ Экспорт</button>`)}
+    ${state.activeSession ? `<div class="notice"><strong>Есть незавершённое прохождение.</strong> Оно сохранено автоматически и может быть продолжено. <button class="text-link" data-action="begin-session">Продолжить</button></div>` : ''}
+    <div class="progress-meta"><span>${records.length} ${plural(records.length,'запись','записи','записей')}</span><span>Локальный архив</span></div>
+    <div class="history-list">${rows || '<div class="empty-state"><div class="empty-icon">◷</div><h3>История пока пуста</h3><p>После нажатия «Готово» завершённые прохождения появятся здесь.</p></div>'}</div>`;
+}
+
+function renderSettings() {
+  return `${pageHead('ПАРАМЕТРЫ ПРИЛОЖЕНИЯ', 'Настройки', 'Управляйте внешним видом и резервными копиями. Данные не покидают ваш браузер автоматически.')}
+    <div class="settings-grid">
+      <div class="panel setting-tile"><h3>Внешний вид</h3><p>Настройте тему и масштаб интерфейса.</p><div class="field" style="margin-bottom:12px"><label>Тема</label><select class="select" id="setting-theme"><option value="dark" ${state.settings.theme === 'dark' ? 'selected' : ''}>Тёмная</option><option value="light" ${state.settings.theme === 'light' ? 'selected' : ''}>Светлая</option></select></div><div class="field"><label>Размер текста <span id="font-size-label">${Math.round((state.settings.fontScale || 1) * 100)}%</span></label><div class="range-row"><span class="small muted">А</span><input id="setting-font" type="range" min="0.9" max="1.15" step="0.05" value="${state.settings.fontScale || 1}"><span class="small muted">А+</span></div></div></div>
+      <div class="panel setting-tile"><h3>Резервная копия</h3><p>Экспортируйте профиль, шаблон, справочники, историю и изображения одним JSON-файлом.</p><div class="setting-actions"><button class="button button-primary" data-action="export-data">↓ Экспортировать JSON</button><button class="button" data-action="import-data">↑ Импортировать JSON</button></div></div>
+      <div class="panel setting-tile"><h3>Хранение</h3><p>Основное хранилище — IndexedDB. При его недоступности используется LocalStorage. Данные доступны только в этом браузере на этом устройстве.</p><span class="tag">${'indexedDB' in window ? 'IndexedDB доступна' : 'Режим совместимости'}</span><p style="margin-top:13px">Изображений: ${state.media.length} · Записей истории: ${state.history.length}</p></div>
+      <div class="panel setting-tile"><h3>О приложении</h3><p>Vektor — автономный конструктор рабочих сценариев.</p><div class="setting-actions"><span class="tag">Версия ${APP_VERSION}</span><span class="tag">Схема данных 1</span></div>${lastSaveError ? `<p style="color:var(--danger);margin-top:12px">${escapeHtml(lastSaveError)}</p>` : ''}</div>
+    </div>
+    <div class="notice" style="margin-top:18px"><strong>Важно:</strong> очистка данных сайта или удаление профиля браузера может удалить локальные данные. Регулярно сохраняйте JSON-резервную копию. Экспорт может содержать персональные данные клиентов.</div>`;
+}
+
+function renderRun() {
+  if (!state.activeSession) return `${pageHead('РАБОЧИЙ РЕЖИМ','Нет активного прохождения','Создайте новое прохождение из конструктора сценария.')}<div class="empty-state"><h3>Сначала запустите сценарий</h3><button class="button button-primary" data-action="go-script">Перейти к скрипту</button></div>`;
+  const session = state.activeSession;
+  const block = currentBlock();
+  if (!block) return `${pageHead('РАБОЧИЙ РЕЖИМ','Сценарий пуст','Добавьте хотя бы один блок в конструкторе.')}<button class="button" data-action="go-script">К конструктору</button>`;
+  const idx = session.currentBlockIndex;
+  const pct = Math.round(((idx + 1) / state.template.blocks.length) * 100);
+  return `${pageHead('РАБОЧИЙ РЕЖИМ', 'Прохождение сценария', 'Рабочий режим. Изменения автоматически сохраняются.', `<button class="button" data-action="stop-session">Стоп</button>`)}
+    <div class="session-layout"><div class="panel session-main"><div class="session-progress"><div class="progress-meta"><span>Блок ${idx + 1} из ${state.template.blocks.length}</span><span>${pct}%</span></div><div class="progress-wrap"><div class="progress-fill" style="width:${pct}%"></div></div></div>
+      <div class="session-kicker"><span class="tag">${idx + 1}/${state.template.blocks.length}</span><span>ТЕКУЩИЙ БЛОК</span></div><h2 class="session-title">${escapeHtml(block.title)}</h2>${renderSessionItems(block, false)}
+      <div class="session-nav"><button class="button" data-action="run-prev" ${idx === 0 ? 'disabled' : ''}>← Назад</button><button class="button button-primary" data-action="run-next">${idx === state.template.blocks.length - 1 ? 'Готово ✓' : 'Далее →'}</button></div>
+    </div><aside class="panel session-side"><h4>КЛИЕНТ И ЗАМЕТКИ</h4><div class="field"><label>Имя клиента</label><input class="input" data-session-prop="clientName" value="${attr(session.clientName || '')}" placeholder="Имя клиента"></div><div class="field"><label>ID клиента</label><input class="input" data-session-prop="clientId" value="${attr(session.clientId || '')}" placeholder="Идентификатор"></div><div class="field session-note" style="grid-column:1/-1"><label>Заметки</label><textarea class="textarea" data-session-prop="notes" placeholder="Заметки по разговору…">${escapeHtml(session.notes || '')}</textarea></div><div class="field" style="grid-column:1/-1"><label>Чек-лист</label><div class="small muted">${checklistDoneCount()} из ${state.checklist.length} выполнено</div><button class="text-link" data-action="go-checklist">Открыть чек-лист →</button></div></aside></div>`;
+}
+
+function safeHttpUrl(value) {
+  try { const url = new URL(String(value || '')); return ['http:', 'https:'].includes(url.protocol) ? url.href : '#'; } catch { return '#'; }
+}
+
+function substitute(text, session) {
+  const values = { employee_name: state.profile.name, position: state.profile.position, client_name: session.clientName || '', client_id: session.clientId || '' };
+  for (const field of state.template.fields) values[field.key] = session.values?.[field.id] ?? '';
+  return escapeHtml(String(text || '')).replace(/\{([a-zA-Z0-9_-]+)\}/g, (whole, key) => Object.prototype.hasOwnProperty.call(values, key) ? escapeHtml(values[key]) : whole);
+}
+
+function renderSessionItems(block, compact) {
+  const session = state.activeSession;
+  if (!block.items.length) return '<div class="small muted">В этом блоке пока нет содержимого.</div>';
+  return block.items.map((item) => {
+    if (item.type === 'heading') return `<h3 class="session-item heading">${substitute(item.text, session)}</h3>`;
+    if (item.type === 'text') return `<div class="session-item text">${substitute(item.text, session)}</div>`;
+    if (item.type === 'hint') return `<div class="session-item hint">${substitute(item.text, session)}</div>`;
+    if (item.type === 'divider') return '<div class="divider"></div>';
+    if (item.type === 'checkbox') return `<label class="check-row"><input type="checkbox" data-session-checkbox="${attr(item.id)}" ${session.itemChecks?.[item.id] ? 'checked' : ''}><span class="check-text">${substitute(item.text || 'Контрольный пункт', session)}</span></label>`;
+    if (item.type === 'field') {
+      const field = getField(item.fieldId);
+      if (!field) return `<div class="notice">Поле сценария не найдено. Проверьте элемент в конструкторе.</div>`;
+      const value = session.values?.[field.id] ?? '';
+      const label = `${escapeHtml(field.name)}${field.required ? '<span class="required">*</span>' : ''}`;
+      if (field.type === 'textarea') return `<div class="runtime-field"><label>${label}</label><textarea class="textarea" data-session-field="${attr(field.id)}" placeholder="${attr(field.name)}">${escapeHtml(value)}</textarea></div>`;
+      const type = ['number','date'].includes(field.type) ? field.type : 'text';
+      return `<div class="runtime-field"><label>${label}</label><input class="input" type="${type}" data-session-field="${attr(field.id)}" value="${attr(value)}" placeholder="${attr(field.name)}"></div>`;
+    }
+    if (item.type === 'image') {
+      const media = state.media.find((entry) => entry.id === item.mediaId);
+      if (!media) return '';
+      return `<div class="session-item"><img class="session-image" data-action="view-image" data-id="${attr(media.id)}" src="${attr(media.dataUrl)}" alt="${attr(media.caption || media.name)}"></div>`;
+    }
+    if (item.type === 'link') return `<div class="session-item"><a class="text-link" href="${attr(safeHttpUrl(item.url))}" target="_blank" rel="noopener noreferrer">${substitute(item.text || item.url, session)} ↗</a></div>`;
+    return '';
+  }).join('');
+}
+
+function render() {
+  applySettings();
+  const nav = $('#main-nav');
+  if (nav) {
+    $$('.nav-item[data-view]', nav).forEach((button) => {
+      const view = button.dataset.view;
+      button.classList.toggle('active', view === currentView || (currentView === 'run' && view === 'script'));
+      button.classList.toggle('locked', !isUnlocked(view));
+      button.disabled = !isUnlocked(view);
+    });
+  }
+  const titles = { intro: 'Вводные', script: 'Скрипт', checklist: 'Чек-лист', objections: 'Возражения', history: 'История', settings: 'Настройки', run: 'Прохождение' };
+  $('#current-section').textContent = titles[currentView] || 'Vektor';
+  const page = $('#page-content');
+  if (!page) return;
+  if (!isUnlocked(currentView)) currentView = 'intro';
+  const views = { intro: renderIntro, script: renderScript, checklist: renderChecklist, objections: renderObjections, history: renderHistory, settings: renderSettings, run: renderRun };
+  page.innerHTML = (views[currentView] || renderIntro)();
+  renderPip();
+}
+
+function bindDocument(doc) {
+  if (doc.__vektorBound) return;
+  doc.__vektorBound = true;
+  doc.addEventListener('click', handleClick);
+  doc.addEventListener('input', handleInput);
+  doc.addEventListener('change', handleChange);
+  doc.addEventListener('submit', handleSubmit);
+}
+
+function navigate(view) {
+  if (!isUnlocked(view)) {
+    currentView = 'intro';
+    render();
+    return;
+  }
+  currentView = view;
+  $('#sidebar')?.classList.remove('open');
+  render();
+}
+
+function openModal(title, body, options = {}) {
+  const root = $('#modal-root');
+  const submitLabel = options.submitLabel || 'Сохранить';
+  root.innerHTML = `<div class="modal-backdrop" data-modal-dismiss><form class="modal" id="active-modal"><div class="modal-head"><h3>${escapeHtml(title)}</h3><button type="button" class="modal-x" data-action="close-modal" aria-label="Закрыть">×</button></div><div class="modal-body">${body}</div><div class="modal-foot"><button type="button" class="button" data-action="close-modal">Отмена</button>${options.hideSubmit ? '' : `<button class="button button-primary" type="submit">${escapeHtml(submitLabel)}</button>`}</div></form></div>`;
+  if (options.onSubmit) $('#active-modal').addEventListener('submit', (event) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    options.onSubmit(new FormData(form), form);
+  });
+  if (options.afterOpen) options.afterOpen();
+}
+
+function closeModal() { $('#modal-root').innerHTML = ''; }
+function confirmAction(title, text, callback, label = 'Удалить') {
+  openModal(title, `<p class="muted" style="font-size:12px;margin:0">${escapeHtml(text)}</p>`, { submitLabel: label, onSubmit: () => { closeModal(); callback(); } });
+}
+
+function openFieldModal(field = null) {
+  const editing = Boolean(field);
+  const body = `<div class="field"><label>Название поля<span class="required">*</span></label><input class="input" name="name" required maxlength="80" value="${attr(field?.name || '')}" placeholder="Например, Имя клиента"></div>
+    <div class="field"><label>Ключ переменной<span class="required">*</span></label><input class="input" name="key" required pattern="[a-zA-Z][a-zA-Z0-9_]*" value="${attr(field?.key || '')}" placeholder="client_name"><span class="field-help">Латиница, цифры и подчёркивание. Пример использования: {client_name}</span></div>
+    <div class="form-grid"><div class="field"><label>Тип данных</label><select class="select" name="type"><option value="text" ${field?.type === 'text' ? 'selected' : ''}>Короткий текст</option><option value="textarea" ${field?.type === 'textarea' ? 'selected' : ''}>Длинный текст</option><option value="number" ${field?.type === 'number' ? 'selected' : ''}>Число</option><option value="date" ${field?.type === 'date' ? 'selected' : ''}>Дата</option></select></div><div class="field"><label>Обязательное поле</label><label class="small muted"><input type="checkbox" name="required" ${field?.required ? 'checked' : ''}> Требовать заполнение перед переходом</label></div></div>`;
+  openModal(editing ? 'Редактировать поле' : 'Новое глобальное поле', body, { onSubmit: (form) => {
+    const name = String(form.get('name') || '').trim();
+    const key = String(form.get('key') || '').trim();
+    if (!name || !/^[a-zA-Z][a-zA-Z0-9_]*$/.test(key)) return;
+    if (state.template.fields.some((item) => item.key.toLowerCase() === key.toLowerCase() && item.id !== field?.id)) { alert('Такой ключ уже существует. Выберите другой.'); return; }
+    if (field) Object.assign(field, { name, key, type: form.get('type'), required: form.get('required') === 'on' });
+    else state.template.fields.push({ id: uid('field'), name, key, type: form.get('type'), required: form.get('required') === 'on' });
+    closeModal(); scheduleSave(); render();
+  }});
+}
+
+function openItemModal(blockId, item = null) {
+  const block = getBlock(blockId);
+  if (!block) return;
+  const editing = Boolean(item?.id);
+  const type = item?.type || 'text';
+  const types = [['text','Текст'],['heading','Заголовок'],['hint','Подсказка'],['field','Поле ввода'],['checkbox','Контрольный пункт'],['link','Ссылка'],['divider','Разделитель'],['image','Изображение']];
+  const body = `<div class="field"><label>Тип элемента</label><select class="select" name="type" id="item-type">${types.map(([value,label]) => `<option value="${value}" ${type === value ? 'selected' : ''}>${label}</option>`).join('')}</select></div>
+    <div id="item-specific">${itemSpecificHtml(type, item)}</div>`;
+  openModal(editing ? 'Редактировать элемент' : `Добавить элемент · ${block.title}`, body, { onSubmit: async (form) => {
+    const nextType = form.get('type');
+    let nextItem = { id: item?.id || uid('item'), type: nextType };
+    if (['text','heading','hint','checkbox'].includes(nextType)) nextItem.text = String(form.get('text') || '').trim();
+    if (nextType === 'field') { if (!state.template.fields.length) { alert('Сначала создайте глобальное поле.'); return; } nextItem.fieldId = String(form.get('fieldId') || ''); }
+    if (nextType === 'link') { nextItem.text = String(form.get('text') || '').trim(); nextItem.url = String(form.get('url') || '').trim(); }
+    if (nextType === 'image') {
+      const file = form.get('image');
+      if (file && file.size) {
+        if (file.size > 8 * 1024 * 1024) { alert('Размер изображения не должен превышать 8 МБ.'); return; }
+        if (!['image/png','image/jpeg','image/webp','image/gif'].includes(file.type)) { alert('Поддерживаются только PNG, JPEG, WebP и GIF.'); return; }
+        const dataUrl = await fileToDataUrl(file);
+        const media = { id: uid('media'), name: file.name.replace(/\.[^.]+$/, ''), fileName: file.name, mime: file.type, size: file.size, dataUrl, caption: String(form.get('caption') || '') };
+        state.media.push(media);
+        nextItem.mediaId = media.id;
+      } else if (item?.mediaId) nextItem.mediaId = item.mediaId;
+      else { alert('Выберите файл изображения.'); return; }
+    }
+    if (editing) { const index = block.items.findIndex((entry) => entry.id === item.id); if (index >= 0) block.items[index] = nextItem; }
+    else block.items.push(nextItem);
+    closeModal(); scheduleSave(); render();
+  }, afterOpen: () => {
+    $('#item-type').addEventListener('change', (event) => { $('#item-specific').innerHTML = itemSpecificHtml(event.target.value, null); });
+  }});
+}
+
+function itemSpecificHtml(type, item) {
+  if (['text','heading','hint','checkbox'].includes(type)) return `<div class="field"><label>${type === 'heading' ? 'Заголовок' : type === 'hint' ? 'Текст подсказки' : type === 'checkbox' ? 'Название пункта' : 'Текст'}<span class="required">*</span></label><textarea class="textarea" name="text" required placeholder="Введите содержание…">${escapeHtml(item?.text || '')}</textarea><span class="field-help">Переменные записываются в фигурных скобках, например {client_name}.</span></div>`;
+  if (type === 'field') return state.template.fields.length ? `<div class="field"><label>Глобальное поле<span class="required">*</span></label><select class="select" name="fieldId" required>${state.template.fields.map((field) => `<option value="${attr(field.id)}" ${field.id === item?.fieldId ? 'selected' : ''}>${escapeHtml(field.name)} · {${escapeHtml(field.key)}}</option>`).join('')}</select></div>` : '<div class="notice">Сначала создайте глобальное поле в разделе «Глобальные поля».</div>';
+  if (type === 'link') return `<div class="field"><label>Название ссылки</label><input class="input" name="text" value="${attr(item?.text || '')}" placeholder="Открыть материал"></div><div class="field"><label>Адрес (URL)<span class="required">*</span></label><input class="input" type="url" name="url" required value="${attr(item?.url || '')}" placeholder="https://example.com"></div>`;
+  if (type === 'image') return `<div class="field"><label>Изображение ${item?.mediaId ? '(уже прикреплено; выберите файл для замены)' : '<span class="required">*</span>'}</label><input class="input" type="file" name="image" accept="image/*" ${item?.mediaId ? '' : 'required'}></div><div class="field"><label>Подпись</label><input class="input" name="caption" value="${attr(state.media.find((m) => m.id === item?.mediaId)?.caption || '')}" placeholder="Необязательно"></div><span class="field-help">Файл до 8 МБ. Изображение будет включено в локальную базу и экспорт.</span>`;
+  if (type === 'divider') return '<p class="small muted">Добавит визуальный разделитель между элементами.</p>';
+  return '';
+}
+
+function fileToDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(file);
+  });
+}
+
+function openChecklistModal(item = null) {
+  const body = `<div class="field"><label>Текст пункта<span class="required">*</span></label><input class="input" name="text" required maxlength="220" value="${attr(item?.text || '')}" placeholder="Например, уточнить потребность клиента"></div><div class="field"><label>Связать с блоками</label><div class="check-list">${state.template.blocks.map((block) => `<label class="check-row"><input type="checkbox" name="blockIds" value="${attr(block.id)}" ${(item?.blockIds || []).includes(block.id) ? 'checked' : ''}><span class="check-text">${escapeHtml(block.title)}</span></label>`).join('') || '<span class="small muted">Сначала создайте блоки сценария.</span>'}</div><span class="field-help">Пункт автоматически отмечается при переходе «Далее» из любого связанного блока. Его также можно отметить вручную.</span></div>`;
+  openModal(item ? 'Изменить пункт чек-листа' : 'Новый пункт чек-листа', body, { onSubmit: (form) => {
+    const text = String(form.get('text') || '').trim();
+    if (!text) return;
+    const blockIds = form.getAll('blockIds');
+    if (item) Object.assign(item, { text, blockIds });
+    else state.checklist.push({ id: uid('check'), text, blockIds });
+    closeModal(); scheduleSave(); render();
+  }});
+}
+
+function openObjectionModal(item = null) {
+  const body = `<div class="field"><label>Категория</label><input class="input" name="category" maxlength="60" value="${attr(item?.category || '')}" placeholder="Например, Цена"></div><div class="field"><label>Возражение<span class="required">*</span></label><input class="input" name="title" required maxlength="180" value="${attr(item?.title || '')}" placeholder="Это слишком дорого"></div><div class="field"><label>Ответ<span class="required">*</span></label><textarea class="textarea" name="answer" required placeholder="Основной ответ…">${escapeHtml(item?.answer || '')}</textarea></div><div class="field"><label>Дополнительные заметки</label><textarea class="textarea" name="details" placeholder="Аргументы, уточняющие вопросы…">${escapeHtml(item?.details || '')}</textarea></div>`;
+  openModal(item ? 'Редактировать возражение' : 'Новое возражение', body, { onSubmit: (form) => {
+    const title = String(form.get('title') || '').trim(), answer = String(form.get('answer') || '').trim();
+    if (!title || !answer) return;
+    const record = { category: String(form.get('category') || '').trim() || 'Общее', title, answer, details: String(form.get('details') || '').trim() };
+    if (item) Object.assign(item, record); else state.objections.push({ id: uid('objection'), ...record });
+    closeModal(); scheduleSave(); render();
+  }});
+}
+
+function startSessionFromForm(form) {
+  state.activeSession = {
+    id: uid('session'), startedAt: new Date().toISOString(), clientName: String(form.get('clientName') || '').trim(), clientId: String(form.get('clientId') || '').trim(),
+    values: {}, itemChecks: {}, checklistState: {}, completedBlockIds: [], currentBlockIndex: 0, notes: '', status: 'active'
+  };
+  scheduleSave();
+}
+
+function openNewSessionModal(openPipAfter = false) {
+  if (!state.template.blocks.length) { alert('Сначала создайте хотя бы один блок сценария.'); navigate('script'); return; }
+  const resume = state.activeSession;
+  const body = `${resume ? '<div class="notice"><strong>Есть незавершённое прохождение.</strong> Можно продолжить его или создать новое. При создании нового текущий черновик будет заменён.</div>' : ''}<div class="field"><label>Имя клиента</label><input class="input" name="clientName" maxlength="100" placeholder="Имя клиента"></div><div class="field"><label>ID клиента</label><input class="input" name="clientId" maxlength="100" placeholder="Идентификатор клиента"></div>`;
+  openModal('Запуск сценария', body, { submitLabel: 'Создать прохождение', onSubmit: async (form) => {
+    if (resume && !confirm('Создать новое прохождение вместо незавершённого? Текущий черновик будет заменён.')) return;
+    startSessionFromForm(form); closeModal(); currentView = 'run'; render();
+    if (openPipAfter) await openPiPWindow();
+  }});
+  if (resume) {
+    const foot = $('.modal-foot');
+    const resumeButton = document.createElement('button');
+    resumeButton.type = 'button'; resumeButton.className = 'button'; resumeButton.textContent = 'Продолжить';
+    resumeButton.addEventListener('click', async () => { closeModal(); currentView = 'run'; render(); if (openPipAfter) await openPiPWindow(); });
+    foot.insertBefore(resumeButton, foot.firstChild);
+  }
+}
+
+function advanceSession() {
+  const block = currentBlock();
+  if (!block) return;
+  const missing = block.items.filter((item) => item.type === 'field').map((item) => getField(item.fieldId)).filter((field) => field?.required && !String(state.activeSession.values?.[field.id] ?? '').trim());
+  if (missing.length) { alert(`Заполните обязательные поля: ${missing.map((field) => field.name).join(', ')}.`); return; }
+  if (!state.activeSession.completedBlockIds.includes(block.id)) state.activeSession.completedBlockIds.push(block.id);
+  state.checklist.filter((item) => (item.blockIds || []).includes(block.id)).forEach((item) => { state.activeSession.checklistState[item.id] = true; });
+  if (state.activeSession.currentBlockIndex >= state.template.blocks.length - 1) { finishSession(); return; }
+  state.activeSession.currentBlockIndex += 1;
+  scheduleSave(); render();
+}
+
+function finishSession() {
+  if (!state.activeSession) return;
+  const session = state.activeSession;
+  const snapshot = {
+    id: uid('history'), completedAt: new Date().toISOString(), startedAt: session.startedAt,
+    clientName: session.clientName || '', clientId: session.clientId || '', profile: clone(state.profile),
+    values: clone(session.values || {}), itemChecks: clone(session.itemChecks || {}), checklistState: clone(session.checklistState || {}),
+    completedBlockIds: clone(session.completedBlockIds || []), notes: session.notes || '',
+    checklist: clone(state.checklist), templateSnapshot: clone(state.template), objectionsSnapshot: clone(state.objections)
+  };
+  if (currentBlock()) snapshot.completedBlockIds.push(currentBlock().id);
+  snapshot.completedBlockIds = [...new Set(snapshot.completedBlockIds)];
+  state.history.push(snapshot);
+  state.activeSession = null;
+  closePip();
+  currentView = 'history';
+  scheduleSave(); render();
+  alert('Прохождение завершено и сохранено в истории.');
+}
+
+function stopSession() {
+  closePip();
+  scheduleSave();
+  currentView = 'script';
+  render();
+}
+
+function exportData() {
+  const payload = { ...clone(state), exportedAt: new Date().toISOString(), exportFormat: 'vektor-backup' };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement('a');
+  anchor.href = url;
+  anchor.download = `vektor-backup-${new Date().toISOString().slice(0,10)}.json`;
+  document.body.appendChild(anchor); anchor.click(); anchor.remove(); URL.revokeObjectURL(url);
+}
+
+function openImportPreview(imported) {
+  if (!isValidState(imported)) { alert('Файл не похож на резервную копию Vektor или содержит неподдерживаемую версию схемы.'); return; }
+  const validMedia = (imported.media || []).every((media) => typeof media.dataUrl === 'string' && /^data:image\/(png|jpeg|webp|gif);base64,/i.test(media.dataUrl) && media.dataUrl.length <= 12 * 1024 * 1024);
+  if (!validMedia) { alert('В резервной копии обнаружено изображение неподдерживаемого типа или слишком большого размера. Импорт отменён.'); return; }
+  const counts = `Блоков: ${imported.template.blocks.length} · Полей: ${imported.template.fields.length} · Записей истории: ${imported.history.length} · Изображений: ${(imported.media || []).length}`;
+  openModal('Импорт резервной копии', `<div class="notice"><strong>Будущие данные будут заменены.</strong> Текущие данные автоматически не объединяются. Перед импортом рекомендуется скачать резервную копию.</div><p class="muted" style="font-size:12px;margin:0">${escapeHtml(counts)}</p><p class="small muted" style="margin:0">Файл проверен на базовую структуру и версию схемы. Импортированный JSON не исполняется как код.</p>`, { submitLabel: 'Заменить данные', onSubmit: () => {
+    state = mergeState(imported);
+    closeModal(); currentView = profileReady() ? 'intro' : 'intro'; scheduleSave(); render(); alert('Резервная копия импортирована.');
+  }});
+}
+
+function viewHistoryRecord(record) {
+  const fields = Object.entries(record.values || {}).map(([id, value]) => {
+    const field = record.templateSnapshot?.fields?.find((entry) => entry.id === id);
+    return `<div class="check-row"><span class="check-text">${escapeHtml(field?.name || id)}</span><span class="muted small">${escapeHtml(value)}</span></div>`;
+  }).join('');
+  const blocks = (record.templateSnapshot?.blocks || []).map((block) => `<div class="pip-card"><h3>${escapeHtml(block.title)}</h3>${block.items.map((item) => `<p>${escapeHtml(item.text || (item.type === 'field' ? record.templateSnapshot.fields.find((f) => f.id === item.fieldId)?.name : item.type))}</p>`).join('')}</div>`).join('');
+  openModal('Запись прохождения', `<div class="small muted">${formatDate(record.completedAt)}</div><div class="form-grid"><div><div class="field-label">Клиент</div><strong>${escapeHtml(record.clientName || '—')}</strong></div><div><div class="field-label">ID клиента</div><strong>${escapeHtml(record.clientId || '—')}</strong></div></div><div class="divider"></div><div class="field-label">Сотрудник</div><strong>${escapeHtml(record.profile?.name || '—')} · ${escapeHtml(record.profile?.position || '')}</strong><div class="field-label">Сохранённые значения</div>${fields || '<span class="small muted">Нет заполненных полей.</span>'}<div class="field-label">Заметки</div><p class="muted small" style="white-space:pre-wrap">${escapeHtml(record.notes || 'Нет заметок.')}</p><div class="field-label">Снимок сценария</div><div style="max-height:250px;overflow:auto">${blocks || '<span class="small muted">Нет снимка.</span>'}</div>`, { hideSubmit: true });
+}
+
+async function startPiP() {
+  if (!profileReady()) { currentView = 'intro'; render(); alert('Сначала заполните имя сотрудника и должность в разделе «Вводные».'); return; }
+  if (!state.activeSession) { openNewSessionModal(true); return; }
+  await openPiPWindow();
+}
+
+async function openPiPWindow() {
+  if (!('documentPictureInPicture' in window) || !documentPictureInPicture.requestWindow) {
+    currentView = 'run'; render();
+    openModal('PiP не поддерживается', '<p class="muted" style="font-size:12px;margin:0">Этот браузер не поддерживает Document Picture-in-Picture. Сценарий открыт в компактном рабочем режиме внутри вкладки. Можно продолжать работу здесь.</p>', { hideSubmit: true });
+    return;
+  }
+  try {
+    pipWindow = await documentPictureInPicture.requestWindow({ width: 390, height: 680 });
+    pipView = 'script'; pipCollapsed = false;
+    const pipStyle = pipWindow.document.createElement('style');
+    pipStyle.textContent = document.querySelector('style[data-vektor-styles]')?.textContent || '';
+    pipWindow.document.head.appendChild(pipStyle);
+    pipWindow.document.title = 'Vektor · Рабочее окно';
+    pipWindow.document.body.innerHTML = '<div id="pip-root" class="pip-root"></div>';
+    pipWindow.addEventListener('pagehide', () => { pipWindow = null; scheduleSave(); });
+    bindDocument(pipWindow.document);
+    currentView = 'run'; render(); renderPip();
+  } catch (error) {
+    console.warn('Document PiP failed', error);
+    currentView = 'run'; render();
+    alert('Не удалось открыть PiP. Продолжайте в рабочем режиме внутри вкладки.');
+  }
+}
+
+function closePip() {
+  if (pipWindow && !pipWindow.closed) pipWindow.close();
+  pipWindow = null; pipCollapsed = false;
+}
+
+function renderPip() {
+  if (!pipWindow || pipWindow.closed) return;
+  const root = $('#pip-root', pipWindow.document);
+  if (!root) return;
+  if (pipCollapsed) {
+    root.innerHTML = `<div class="pip-circle-wrap"><button class="pip-circle" data-action="pip-expand" aria-label="Развернуть Vektor">V</button></div>`;
+    return;
+  }
+  const tabs = [
+    ['script','▤','Скрипт'],['checklist','☑','Чек-лист'],['objections','◉','Возражения'],['history','◷','История']
+  ];
+  let content = '';
+  if (pipView === 'script') content = renderPipScript();
+  if (pipView === 'checklist') content = renderPipChecklist();
+  if (pipView === 'objections') content = renderPipObjections();
+  if (pipView === 'history') content = renderPipHistory();
+  root.innerHTML = `<div class="pip-header"><div class="pip-brand"><b>V</b>ektor</div><button class="tiny-button" data-action="stop-session" title="Закрыть окно">×</button></div><div class="pip-content">${content}</div><nav class="pip-bottom">${tabs.map(([page,icon,label]) => `<button class="${pipView === page ? 'active' : ''}" data-action="pip-page" data-page="${page}" title="${label}">${icon}</button>`).join('')}<button data-action="pip-collapse" title="Свернуть">⊙</button></nav>`;
+}
+
+function renderPipScript() {
+  if (!state.activeSession) return '<div class="pip-card"><h3>Нет активного прохождения</h3><p>Создайте новое прохождение в основном окне.</p></div>';
+  const block = currentBlock();
+  if (!block) return '<div class="pip-card"><h3>Сценарий пуст</h3><p>Добавьте блоки в конструкторе.</p></div>';
+  const idx = state.activeSession.currentBlockIndex;
+  const pct = Math.round((idx + 1) / state.template.blocks.length * 100);
+  return `<div class="small muted">БЛОК ${idx + 1} ИЗ ${state.template.blocks.length}</div><div class="pip-mini-progress"><span style="width:${pct}%"></span></div><div class="pip-card"><h3>${escapeHtml(block.title)}</h3>${renderSessionItems(block, true)}<div class="pip-button-row"><button class="button" data-action="run-prev" ${idx === 0 ? 'disabled' : ''}>←</button><button class="button button-primary" data-action="run-next">${idx === state.template.blocks.length - 1 ? 'Готово ✓' : 'Далее →'}</button></div></div>
+    <div class="pip-card"><div class="field"><label>Клиент</label><input class="input" data-session-prop="clientName" value="${attr(state.activeSession.clientName || '')}" placeholder="Имя клиента"></div><div class="field" style="margin-top:9px"><label>ID клиента</label><input class="input" data-session-prop="clientId" value="${attr(state.activeSession.clientId || '')}" placeholder="ID клиента"></div><div class="field" style="margin-top:9px"><label>Заметки</label><textarea class="textarea" data-session-prop="notes" placeholder="Заметки…">${escapeHtml(state.activeSession.notes || '')}</textarea></div></div>`;
+}
+
+function renderPipChecklist() {
+  if (!state.checklist.length) return '<div class="pip-card"><h3>Чек-лист пуст</h3><p>Добавьте пункты в основном интерфейсе.</p></div>';
+  const done = checklistDoneCount();
+  return `<div class="pip-card"><h3>Чек-лист</h3><p>${done} из ${state.checklist.length} выполнено</p><div class="pip-mini-progress"><span style="width:${state.checklist.length ? done / state.checklist.length * 100 : 0}%"></span></div></div>${state.checklist.map((item) => `<label class="check-row ${state.activeSession?.checklistState?.[item.id] ? 'check-done' : ''}"><input type="checkbox" data-action="toggle-check" data-id="${attr(item.id)}" ${state.activeSession?.checklistState?.[item.id] ? 'checked' : ''}><span class="check-text">${escapeHtml(item.text)}</span></label>`).join('')}`;
+}
+
+function renderPipObjections() {
+  if (!state.objections.length) return '<div class="pip-card"><h3>Справочник пуст</h3><p>Добавьте возражения в основном интерфейсе.</p></div>';
+  return `<input class="input" id="pip-objection-search" placeholder="Поиск…" style="margin-bottom:10px">${state.objections.map((item) => `<details class="objection-card"><summary class="objection-summary"><span class="objection-title">${escapeHtml(item.title)}</span><span class="muted">⌄</span></summary><div class="objection-answer">${escapeHtml(item.answer)}</div></details>`).join('')}`;
+}
+
+function renderPipHistory() {
+  if (!state.history.length) return '<div class="pip-card"><h3>История пуста</h3><p>Завершённые прохождения появятся здесь.</p></div>';
+  return `<div class="pip-card"><h3>История прохождений</h3><p>Последние ${Math.min(20,state.history.length)} записей</p></div>${[...state.history].sort((a,b)=>new Date(b.completedAt)-new Date(a.completedAt)).slice(0,20).map((record) => `<div class="pip-card"><strong class="small">${escapeHtml(record.clientName || 'Без имени')}</strong><p>${formatDate(record.completedAt)}</p><span class="small muted">${escapeHtml(record.profile?.name || '')}</span></div>`).join('')}`;
+}
+
+function handleClick(event) {
+  const target = event.target.closest('[data-action], [data-view], [data-modal-dismiss]');
+  if (!target) return;
+  if (target.matches('[data-modal-dismiss]') && event.target === target) { closeModal(); return; }
+  if (target.dataset.view) { event.preventDefault(); navigate(target.dataset.view); return; }
+  const action = target.dataset.action;
+  if (!action) return;
+  const id = target.dataset.id;
+  switch (action) {
+    case 'close-modal': closeModal(); break;
+    case 'add-field': openFieldModal(); break;
+    case 'edit-field': openFieldModal(getField(id)); break;
+    case 'delete-field': confirmAction('Удалить поле?', 'Связанные элементы сценария останутся, но будут показывать предупреждение о пропавшем поле.', () => { state.template.fields = state.template.fields.filter((field) => field.id !== id); scheduleSave(); render(); }); break;
+    case 'add-block': state.template.blocks.push({ id: uid('block'), title: `Блок ${state.template.blocks.length + 1}`, items: [] }); scheduleSave(); render(); break;
+    case 'delete-block': confirmAction('Удалить блок?', 'Блок будет удалён из сценария. Привязки чек-листа к нему также будут очищены.', () => { state.template.blocks = state.template.blocks.filter((block) => block.id !== id); state.checklist.forEach((item) => { item.blockIds = (item.blockIds || []).filter((blockId) => blockId !== id); }); if (state.activeSession) state.activeSession.currentBlockIndex = Math.min(state.activeSession.currentBlockIndex, Math.max(0, state.template.blocks.length - 1)); scheduleSave(); render(); }); break;
+    case 'move-block': {
+      const index = state.template.blocks.findIndex((block) => block.id === id);
+      const to = index + (target.dataset.direction === 'up' ? -1 : 1);
+      if (index >= 0 && to >= 0 && to < state.template.blocks.length) { [state.template.blocks[index], state.template.blocks[to]] = [state.template.blocks[to], state.template.blocks[index]]; scheduleSave(); render(); }
+      break;
+    }
+    case 'add-item': openItemModal(id); break;
+    case 'edit-item': { const block = getBlock(target.dataset.block); const item = block?.items.find((entry) => entry.id === id); if (block && item) openItemModal(block.id, item); break; }
+    case 'delete-item': { const block = getBlock(target.dataset.block); if (block) { block.items = block.items.filter((item) => item.id !== id); scheduleSave(); render(); } break; }
+    case 'add-image': openItemModal(id, { type: 'image' }); break;
+    case 'add-check': openChecklistModal(); break;
+    case 'edit-check': openChecklistModal(state.checklist.find((item) => item.id === id)); break;
+    case 'delete-check': confirmAction('Удалить пункт?', 'Он будет удалён из шаблона чек-листа и активного прохождения.', () => { state.checklist = state.checklist.filter((item) => item.id !== id); if (state.activeSession) delete state.activeSession.checklistState[id]; scheduleSave(); render(); }); break;
+    case 'add-objection': openObjectionModal(); break;
+    case 'edit-objection': openObjectionModal(state.objections.find((item) => item.id === id)); break;
+    case 'delete-objection': confirmAction('Удалить возражение?', 'Запись будет удалена из справочника.', () => { state.objections = state.objections.filter((item) => item.id !== id); scheduleSave(); render(); }); break;
+    case 'begin-session': if (state.activeSession) { currentView = 'run'; render(); } else openNewSessionModal(); break;
+    case 'run-prev': if (state.activeSession && state.activeSession.currentBlockIndex > 0) { state.activeSession.currentBlockIndex -= 1; scheduleSave(); render(); } break;
+    case 'run-next': advanceSession(); break;
+    case 'stop-session': stopSession(); break;
+    case 'go-script': navigate('script'); break;
+    case 'go-checklist': navigate('checklist'); break;
+    case 'toggle-check': break;
+    case 'view-history': { const record = state.history.find((entry) => entry.id === id); if (record) viewHistoryRecord(record); break; }
+    case 'delete-history': confirmAction('Удалить запись истории?', 'Удаление необратимо. Убедитесь, что у вас есть резервная копия.', () => { state.history = state.history.filter((entry) => entry.id !== id); scheduleSave(); render(); }); break;
+    case 'export-data': exportData(); break;
+    case 'import-data': $('#import-file').click(); break;
+    case 'pip-page': pipView = target.dataset.page; renderPip(); break;
+    case 'pip-collapse': pipCollapsed = true; renderPip(); break;
+    case 'pip-expand': pipCollapsed = false; renderPip(); break;
+    case 'view-image': openImageViewer(id); break;
+  }
+}
+
+function handleInput(event) {
+  const target = event.target;
+  if (target.dataset.blockTitle) {
+    const block = getBlock(target.dataset.blockTitle);
+    if (block) { block.title = target.value; scheduleSave(false); }
+    return;
+  }
+  if (target.dataset.sessionField && state.activeSession) {
+    state.activeSession.values[target.dataset.sessionField] = target.value; scheduleSave(false); return;
+  }
+  if (target.dataset.sessionProp && state.activeSession) {
+    state.activeSession[target.dataset.sessionProp] = target.value; scheduleSave(false); return;
+  }
+  if (target.dataset.fieldProp && target.dataset.fieldProp !== 'required') {
+    const field = getField(target.dataset.id);
+    if (field) { field[target.dataset.fieldProp] = target.value; scheduleSave(false); }
+    return;
+  }
+  if (target.id === 'objection-search' || target.id === 'pip-objection-search') filterObjections(target.value, target.ownerDocument);
+}
+
+function handleChange(event) {
+  const target = event.target;
+  if (target.dataset.blockTitle) { scheduleSave(); return; }
+  if (target.dataset.fieldProp) {
+    const field = getField(target.dataset.id);
+    if (field) { field[target.dataset.fieldProp] = target.type === 'checkbox' ? target.checked : target.value; scheduleSave(); }
+    return;
+  }
+  if (target.dataset.action === 'toggle-check') {
+    const id = target.dataset.id;
+    if (state.activeSession) { state.activeSession.checklistState[id] = target.checked; scheduleSave(); if (currentView === 'checklist') render(); }
+    else { alert('Запустите прохождение, чтобы вести отметки чек-листа.'); target.checked = false; }
+    return;
+  }
+  if (target.dataset.sessionField && state.activeSession) { state.activeSession.values[target.dataset.sessionField] = target.value; scheduleSave(target.ownerDocument === document); return; }
+  if (target.dataset.sessionCheckbox && state.activeSession) { state.activeSession.itemChecks[target.dataset.sessionCheckbox] = target.checked; scheduleSave(); return; }
+  if (target.dataset.sessionProp && state.activeSession) { state.activeSession[target.dataset.sessionProp] = target.value; scheduleSave(target.ownerDocument === document); return; }
+  if (target.id === 'setting-theme') { state.settings.theme = target.value; scheduleSave(); render(); }
+  if (target.id === 'setting-font') { state.settings.fontScale = Number(target.value); $('#font-size-label').textContent = `${Math.round(Number(target.value) * 100)}%`; applySettings(); scheduleSave(); }
+}
+
+function handleSubmit(event) {
+  if (event.target.id === 'profile-form') {
+    event.preventDefault();
+    const data = new FormData(event.target);
+    state.profile.name = String(data.get('name') || '').trim();
+    state.profile.position = String(data.get('position') || '').trim();
+    scheduleSave(); render();
+  }
+}
+
+function filterObjections(value, doc = document) {
+  const root = $('#objection-list', doc) || doc;
+  const query = value.toLowerCase().trim();
+  $$('[class="objection-card"], .objection-card', root).forEach((card) => {
+    card.style.display = card.textContent.toLowerCase().includes(query) ? '' : 'none';
+  });
+}
+
+function openImageViewer(mediaId) {
+  const media = state.media.find((item) => item.id === mediaId);
+  if (!media) return;
+  openModal(media.name, `<div class="image-stage"><img id="image-preview" src="${attr(media.dataUrl)}" alt="${attr(media.caption || media.name)}"></div><div class="range-row"><span class="small muted">Масштаб</span><input type="range" min="50" max="200" value="100" id="image-zoom"><span id="image-zoom-label" class="small muted">100%</span></div>`, { hideSubmit: true, afterOpen: () => {
+    $('#image-zoom').addEventListener('input', (event) => { const val = Number(event.target.value); $('#image-preview').style.transform = `scale(${val / 100})`; $('#image-zoom-label').textContent = `${val}%`; });
+  }});
+}
+
+async function init() {
+  state = await readSavedState();
+  bindDocument(document);
+  $('#mobile-menu').addEventListener('click', () => $('#sidebar').classList.toggle('open'));
+  $('#theme-toggle').addEventListener('click', () => { state.settings.theme = state.settings.theme === 'dark' ? 'light' : 'dark'; scheduleSave(); render(); });
+  $('#start-pip').addEventListener('click', () => startPiP());
+  $('#import-file').addEventListener('change', async (event) => {
+    const file = event.target.files?.[0]; event.target.value = '';
+    if (!file) return;
+    if (file.size > 25 * 1024 * 1024) { alert('Файл слишком большой. Максимальный размер резервной копии — 25 МБ.'); return; }
+    try { openImportPreview(JSON.parse(await file.text())); }
+    catch (error) { alert('Не удалось прочитать JSON-файл. Проверьте формат файла.'); }
+  });
+  render();
+}
+
+init();
+
+  </script>
+</body>
+</html>
